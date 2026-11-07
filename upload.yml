@@ -1,0 +1,26 @@
+name: YouTube Auto Upload
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 5:30 AM Pakistan
+    - cron: "30 11 * * *"  # 4:30 PM Pakistan
+  workflow_dispatch:
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-api-python-client google-auth requests
+      - run: python upload.py
+        env:
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          COURSES_FOLDER_ID: ${{ secrets.COURSES_FOLDER_ID }}
+          UPLOADED_FOLDER_ID: ${{ secrets.UPLOADED_FOLDER_ID }}
+          PLAYLIST_ID: ${{ secrets.PLAYLIST_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COURSE_NAME: ${{ secrets.COURSE_NAME }}
