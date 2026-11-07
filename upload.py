@@ -30,23 +30,45 @@ clean = re.sub(r"\.[^.]+$", "", f["name"])
 clean = re.sub(r"^\d+[\s_.-]*", "", clean).replace("_", " ").strip()
 
 # 2. AI metadata
+def pick_models():
+    key = E["GEMINI_API_KEY"]
+    r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
+                     params={"key": key, "pageSize": 200}, timeout=30)
+    r.raise_for_status()
+    bad = ("image", "tts", "live", "audio", "embedding", "robotics", "computer", "thinking", "exp", "learnlm", "gemma")
+    names = []
+    for m in r.json().get("models", []):
+        n = m["name"].split("/")[-1]
+        if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in n and not any(b in n for b in bad):
+            names.append(n)
+    # stable (no preview) pehle, phir naya version pehle
+    names.sort(key=lambda n: ("preview" in n, "lite" in n, [-ord(c) for c in n]))
+    return names[:4]
+
 def ai_meta():
-    model = E.get("GEMINI_MODEL", "gemini-2.5-flash")
     prompt = (
         f"You write YouTube metadata for a course video. Course: {E.get('COURSE_NAME','')}. "
         f"Video topic from file name: {clean}. Return JSON with keys: "
         "title (max 90 chars), description (150 to 250 words, end with 5 relevant hashtags), "
         "tags (array of max 10 short strings)."
     )
-    r = requests.post(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-        params={"key": E["GEMINI_API_KEY"]},
-        json={"contents": [{"parts": [{"text": prompt}]}],
-              "generationConfig": {"responseMimeType": "application/json"}},
-        timeout=90,
-    )
-    r.raise_for_status()
-    return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+    last = None
+    for model in pick_models():
+        try:
+            r = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                params={"key": E["GEMINI_API_KEY"]},
+                json={"contents": [{"parts": [{"text": prompt}]}],
+                      "generationConfig": {"responseMimeType": "application/json"}},
+                timeout=90,
+            )
+            r.raise_for_status()
+            print("Gemini model:", model)
+            return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+        except Exception as e:
+            last = e
+            print("Model fail:", model, e)
+    raise last or Exception("no model")
 
 try:
     m = ai_meta()
@@ -104,3 +126,12 @@ try:
     print("Added to playlist")
 except Exception as e:
     print("Playlist add fail (video upload ho chuki hai):", e)
+    try:
+        pls = yt.playlists().list(part="snippet", mine=True, maxResults=50).execute()
+        print("Is channel ki playlists (sahi ID PLAYLIST_ID me daalo):")
+        for p in pls.get("items", []):
+            print("  ", p["id"], "|", p["snippet"]["title"])
+        if not pls.get("items"):
+            print("   Is channel pe koi playlist nahi mili.")
+    except Exception as e2:
+        print("Playlists list fail:", e2)
