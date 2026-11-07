@@ -26,8 +26,17 @@ if not files:
     sys.exit(0)
 f = files[0]
 print("Uploading:", f["name"])
-clean = re.sub(r"\.[^.]+$", "", f["name"])
+raw_name = re.sub(r"\.[^.]+$", "", f["name"])
+mnum = re.match(r"\s*(\d+)", raw_name)
+part_no = int(mnum.group(1)) if mnum else None
+clean = raw_name
 clean = re.sub(r"^\d+[\s_.-]*", "", clean).replace("_", " ").strip()
+clean = re.sub(r"@\S+", "", clean)
+clean = re.sub(r"(?i)ahm7tech", "", clean)
+clean = re.sub(r"\s+", " ", clean).strip(" _-.")
+if not clean:
+    clean = f"Part {part_no}" if part_no else "Lecture"
+
 
 # 2. AI metadata
 def pick_models():
@@ -48,9 +57,10 @@ def pick_models():
 def ai_meta():
     prompt = (
         f"You write YouTube metadata for a course video. Course: {E.get('COURSE_NAME','')}. "
-        f"Video topic from file name: {clean}. Return JSON with keys: "
+        f"Video topic from file name: {clean} (if this is only a part number, write a generic title using the course name and part number). "
+        "Never mention any @handle, username or channel name anywhere. Return JSON with keys: "
         "title (max 90 chars), description (150 to 250 words, end with 5 relevant hashtags), "
-        "tags (array of max 10 short strings)."
+        "tags (array of max 10 short strings), thumb_text (2 to 3 word catchy topic for thumbnail, max 22 chars)."
     )
     last = None
     for model in pick_models():
@@ -75,13 +85,20 @@ try:
     title = str(m["title"])
     desc = str(m["description"])
     tags = [str(t) for t in m.get("tags", [])][:10]
+    thumb_text = str(m.get("thumb_text", "")).strip()
 except Exception as e:
     print("AI fail, fallback metadata:", e)
-    title, desc, tags = clean, f"{E.get('COURSE_NAME','')} - {clean}", []
+    title, desc, tags, thumb_text = clean, f"{E.get('COURSE_NAME','')} - {clean}", [], ""
 
-title = re.sub(r"[<>]", "", title)[:100] or clean[:100]
-desc = re.sub(r"[<>]", "", desc)[:4900]
-tags = [re.sub(r"[<>]", "", t) for t in tags]
+def scrub(t):
+    t = re.sub(r"(?i)@?ahm7tech", "", t)
+    t = re.sub(r"(?<![\w#])@\w+", "", t)
+    return re.sub(r"[ \t]{2,}", " ", t).strip()
+
+title = scrub(re.sub(r"[<>]", "", title))[:100] or clean[:100]
+thumb_text = scrub(thumb_text)
+desc = scrub(re.sub(r"[<>]", "", desc))[:4900]
+tags = [x for x in (scrub(re.sub(r"[<>]", "", t)) for t in tags) if x]
 
 # 3. Download
 path = "/tmp/video"
@@ -116,6 +133,19 @@ drive.files().update(
     removeParents=",".join(parents), fields="id",
 ).execute()
 print("Moved to Uploaded")
+
+# 5b. Thumbnail
+try:
+    if os.path.exists("template.png"):
+        from thumbnail import make
+        topic = (thumb_text or clean)[:30]
+        make("template.png", "/tmp/thumb.jpg", part_no, topic)
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload("/tmp/thumb.jpg", mimetype="image/jpeg")).execute()
+        print("Thumbnail set")
+    else:
+        print("template.png nahi mili, thumbnail skip")
+except Exception as e:
+    print("Thumbnail fail (video upload ho chuki hai):", e)
 
 # 6. Playlist
 try:
