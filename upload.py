@@ -44,7 +44,7 @@ def pick_models():
     r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
                      params={"key": key, "pageSize": 200}, timeout=30)
     r.raise_for_status()
-    bad = ("image", "tts", "live", "audio", "embedding", "robotics", "computer", "thinking", "exp", "learnlm", "gemma")
+    bad = ("image", "tts", "live", "audio", "embedding", "robotics", "computer", "thinking", "exp", "learnlm", "gemma", "omni")
     names = []
     for m in r.json().get("models", []):
         n = m["name"].split("/")[-1]
@@ -62,22 +62,31 @@ def ai_meta():
         "title (max 90 chars), description (150 to 250 words, end with 5 relevant hashtags), "
         "tags (array of max 10 short strings), thumb_text (2 to 3 word catchy topic for thumbnail, max 22 chars)."
     )
+    import time
     last = None
-    for model in pick_models():
+    for attempt in range(5):
         try:
-            r = requests.post(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                params={"key": E["GEMINI_API_KEY"]},
-                json={"contents": [{"parts": [{"text": prompt}]}],
-                      "generationConfig": {"responseMimeType": "application/json"}},
-                timeout=90,
-            )
-            r.raise_for_status()
-            print("Gemini model:", model)
-            return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            models = pick_models()
         except Exception as e:
-            last = e
-            print("Model fail:", model, e)
+            models, last = [], e
+        for model in models:
+            try:
+                r = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                    params={"key": E["GEMINI_API_KEY"]},
+                    json={"contents": [{"parts": [{"text": prompt}]}],
+                          "generationConfig": {"responseMimeType": "application/json"}},
+                    timeout=90,
+                )
+                r.raise_for_status()
+                print("Gemini model:", model)
+                return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            except Exception as e:
+                last = e
+                print("Model fail:", model, str(e)[:120])
+        wait = 20 * (attempt + 1)
+        print(f"AI abhi busy hai, {wait}s baad dobara (try {attempt+1}/5)")
+        time.sleep(wait)
     raise last or Exception("no model")
 
 try:
@@ -87,8 +96,8 @@ try:
     tags = [str(t) for t in m.get("tags", [])][:10]
     thumb_text = str(m.get("thumb_text", "")).strip()
 except Exception as e:
-    print("AI fail, fallback metadata:", e)
-    title, desc, tags, thumb_text = clean, f"{E.get('COURSE_NAME','')} - {clean}", [], ""
+    print("AI 5 koshish ke baad bhi fail. Kharab title se bachne ke liye upload nahi kiya. Video folder me hi hai, agla slot dobara try karega:", str(e)[:200])
+    sys.exit(1)
 
 def scrub(t):
     t = re.sub(r"(?i)@?ahm7tech", "", t)
