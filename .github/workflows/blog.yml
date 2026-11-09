@@ -1,4 +1,4 @@
-name: Blog Auto Publish
+name: Blog Auto Publish  # schedule re-register
 on:
   schedule:
     - cron: "17 2 * * *"    # 7:17 AM Pakistan
