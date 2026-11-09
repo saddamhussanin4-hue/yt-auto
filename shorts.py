@@ -171,3 +171,24 @@ while resp is None:
 print("Short uploaded:", resp["id"], "|", title)
 entry["done"].append(seg_i)
 save()
+
+# 5. Same clip as a Facebook Reel on the Paisa Smart page (optional)
+if E.get("FB_PAGE_TOKEN") and E.get("FB_PAGE_ID"):
+    try:
+        tok, pid = E["FB_PAGE_TOKEN"], E["FB_PAGE_ID"]
+        g = "https://graph.facebook.com/v21.0"
+        st = requests.post(f"{g}/{pid}/video_reels", timeout=60,
+                           data={"upload_phase": "start", "access_token": tok}).json()
+        vid_id = st["video_id"]
+        data = open("/tmp/short.mp4", "rb").read()
+        up = requests.post(st.get("upload_url", f"https://rupload.facebook.com/video-upload/v21.0/{vid_id}"),
+                           headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(data))},
+                           data=data, timeout=300)
+        up.raise_for_status()
+        desc = seg["title"].replace("#Shorts", "").strip() + "\n\n" + seg["description"]
+        fin = requests.post(f"{g}/{pid}/video_reels", timeout=60, data={
+            "upload_phase": "finish", "video_id": vid_id, "video_state": "PUBLISHED",
+            "description": desc[:2000], "access_token": tok})
+        print("Facebook Reel:", fin.status_code, fin.text[:200])
+    except Exception as e:
+        print("Facebook Reel fail (YouTube Short theek hai):", str(e)[:200])
