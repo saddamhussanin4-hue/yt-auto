@@ -117,11 +117,13 @@ for n, item in enumerate(todo):
     labels = [LABELS.get(item["folder"], "General")]
     labels += [scrub(x) for x in d.get("labels", [])][:2]
     labels = list(dict.fromkeys(l for l in labels if l))
+    feat_url = None
     try:
         if DRIVE is not None:
             img_path = images.make_image(title, labels[0])
             url = images.host_on_drive(DRIVE, img_path, f"post-{item['id']}.jpg")
             html = images.image_html(url, title) + html
+            feat_url = url
             print("Image:", url)
     except Exception as e:
         print("Image fail (post bina image ke jayegi):", str(e)[:200])
@@ -136,6 +138,22 @@ for n, item in enumerate(todo):
             print("Facebook:", fr.status_code, fr.json().get("id", fr.text[:200]))
         except Exception as e:
             print("Facebook post fail (blog post theek hai):", str(e)[:200])
+    if E.get("TELEGRAM_BOT_TOKEN"):
+        try:
+            import html as _h
+            teaser = scrub(d.get("fb_caption") or "")
+            cap = f"<b>{_h.escape(title)}</b>\n\n{_h.escape(teaser)}\n\n👉 <a href=\"{post.get('url')}\">Poora article parhein</a>"
+            tg = f"https://api.telegram.org/bot{E['TELEGRAM_BOT_TOKEN']}"
+            chat = E.get("TELEGRAM_CHAT", "@paisasmartpk")
+            if feat_url:
+                tr = requests.post(f"{tg}/sendPhoto", timeout=60, data={"chat_id": chat, "photo": feat_url,
+                                   "caption": cap[:1024], "parse_mode": "HTML"})
+            else:
+                tr = requests.post(f"{tg}/sendMessage", timeout=60, data={"chat_id": chat, "text": cap[:4000],
+                                   "parse_mode": "HTML"})
+            print("Telegram:", tr.status_code, tr.text[:120] if tr.status_code != 200 else "ok")
+        except Exception as e:
+            print("Telegram fail (blog post theek hai):", str(e)[:200])
     if E.get("PINTEREST_TOKEN") and DRIVE is not None:
         try:
             ph = {"Authorization": f"Bearer {E['PINTEREST_TOKEN']}", "Content-Type": "application/json"}
