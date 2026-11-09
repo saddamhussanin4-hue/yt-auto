@@ -65,7 +65,7 @@ def make_image(title, label, path="/tmp/featured.jpg"):
     d.text((92, 89), label, font=f, fill=(20, 20, 20), anchor="lm")
 
     # title, auto size, max 4 lines
-    size = 76
+    size = 76 if W >= H else 96
     while size > 40:
         lines = _wrap(d, title, size, W - 140)
         if len(lines) <= 4:
@@ -73,7 +73,7 @@ def make_image(title, label, path="/tmp/featured.jpg"):
         size -= 4
     lines = lines[:4]
     lh = int(size * 1.18)
-    y = 150 + (4 - len(lines)) * lh // 2
+    y = 150 + (4 - len(lines)) * lh // 2 if W >= H else (H - len(lines) * lh) // 2 - 60
     for ln in lines:
         d.text((70, y), ln, font=_font(size), fill="white", stroke_width=2, stroke_fill=(0, 0, 0))
         y += lh
@@ -121,3 +121,15 @@ def image_html(url, title):
     return (f'<div class="separator" style="clear: both; text-align: center;">'
             f'<img src="{url}" alt="{alt}" title="{alt}" width="1200" height="675" '
             f'style="max-width:100%;height:auto;border-radius:10px;" /></div>\n')
+
+
+def make_pin_image(title, label, path="/tmp/pin.jpg"):
+    """Vertical 1000x1500 image for Pinterest."""
+    global W, H
+    ow, oh = W, H
+    W, H = 1000, 1500
+    try:
+        make_image(title, label, path)
+    finally:
+        W, H = ow, oh
+    return path

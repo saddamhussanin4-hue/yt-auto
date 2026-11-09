@@ -136,6 +136,27 @@ for n, item in enumerate(todo):
             print("Facebook:", fr.status_code, fr.json().get("id", fr.text[:200]))
         except Exception as e:
             print("Facebook post fail (blog post theek hai):", str(e)[:200])
+    if E.get("PINTEREST_TOKEN") and DRIVE is not None:
+        try:
+            ph = {"Authorization": f"Bearer {E['PINTEREST_TOKEN']}", "Content-Type": "application/json"}
+            api = "https://api.pinterest.com/v5"
+            boards = requests.get(f"{api}/boards", headers=ph, timeout=30, params={"page_size": 100}).json().get("items", [])
+            board = next((b for b in boards if b["name"] == "Paisa Smart: Money and Career Tips"), None)
+            if not board:
+                board = requests.post(f"{api}/boards", headers=ph, timeout=30, json={
+                    "name": "Paisa Smart: Money and Career Tips",
+                    "description": "Simple money, saving, budgeting, career and freelancing guides for young Pakistanis."}).json()
+            pin_path = images.make_pin_image(title, labels[0])
+            pin_url = images.host_on_drive(DRIVE, pin_path, f"pin-{item['id']}.jpg")
+            text = re.sub(r"<[^>]+>", " ", html)
+            text = re.sub(r"\s+", " ", text).strip()
+            pr = requests.post(f"{api}/pins", headers=ph, timeout=60, json={
+                "board_id": board["id"], "title": title[:100], "link": post.get("url"),
+                "description": (scrub(d.get("fb_caption") or text[:400]))[:500],
+                "media_source": {"source_type": "image_url", "url": pin_url}})
+            print("Pinterest:", pr.status_code, pr.text[:150])
+        except Exception as e:
+            print("Pinterest fail (blog post theek hai):", str(e)[:200])
     with open("published.txt", "a") as f:
         f.write(str(item["id"]) + "\n")
     if n < len(todo) - 1:
