@@ -1,6 +1,7 @@
 import os, re, json, sys, time, requests
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
+import images
 
 E = os.environ
 PER_RUN = int(E.get("POSTS_PER_RUN", "4"))
@@ -89,6 +90,11 @@ creds = Credentials(None, refresh_token=E["BLOGGER_REFRESH_TOKEN"], token_uri="h
                     client_id=E["CLIENT_ID"], client_secret=E["CLIENT_SECRET"],
                     scopes=["https://www.googleapis.com/auth/blogger"])
 blogger = build("blogger", "v3", credentials=creds)
+try:
+    DRIVE = images.drive_client()
+except Exception as e:
+    DRIVE = None
+    print("Drive client fail:", str(e)[:150])
 
 done = set(l.strip() for l in open("published.txt") if l.strip())
 queue = [json.loads(l) for l in open("queue.jsonl", encoding="utf-8")]
@@ -111,6 +117,14 @@ for n, item in enumerate(todo):
     labels = [LABELS.get(item["folder"], "General")]
     labels += [scrub(x) for x in d.get("labels", [])][:2]
     labels = list(dict.fromkeys(l for l in labels if l))
+    try:
+        if DRIVE is not None:
+            img_path = images.make_image(title, labels[0])
+            url = images.host_on_drive(DRIVE, img_path, f"post-{item['id']}.jpg")
+            html = images.image_html(url, title) + html
+            print("Image:", url)
+    except Exception as e:
+        print("Image fail (post bina image ke jayegi):", str(e)[:200])
     body = {"kind": "blogger#post", "title": title, "content": html, "labels": labels}
     post = blogger.posts().insert(blogId=E["BLOG_ID"], body=body, isDraft=False).execute()
     print("Published:", post.get("url"))
