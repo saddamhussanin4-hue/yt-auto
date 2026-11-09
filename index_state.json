@@ -1,1 +1,56 @@
-{}
+{
+ "https://paisasmartpk.blogspot.com/": {
+  "checked": "2026-11-09T10:41:25",
+  "coverage": "Redirect error",
+  "lastCrawl": "2026-11-09T06:51:24Z",
+  "verdict": "NEUTRAL"
+ },
+ "https://paisasmartpk.blogspot.com/2026/11/how-to-build-high-impact-pakistani.html": {
+  "checked": "2026-11-09T10:41:25",
+  "coverage": "Discovered - currently not indexed",
+  "lastCrawl": "",
+  "verdict": "NEUTRAL"
+ },
+ "https://paisasmartpk.blogspot.com/2026/11/how-to-build-your-own-career-blueprint.html": {
+  "checked": "2026-11-09T10:41:25",
+  "coverage": "Discovered - currently not indexed",
+  "lastCrawl": "",
+  "verdict": "NEUTRAL"
+ },
+ "https://paisasmartpk.blogspot.com/2026/11/refinancing-your-home-loan-after-bad.html": {
+  "checked": "2026-11-09T10:41:25",
+  "coverage": "Discovered - currently not indexed",
+  "lastCrawl": "",
+  "verdict": "NEUTRAL"
+ },
+ "https://paisasmartpk.blogspot.com/2026/11/turn-your-career-ambitions-into-daily.html": {
+  "checked": "2026-11-09T10:41:25",
+  "coverage": "URL is unknown to Google",
+  "lastCrawl": "",
+  "verdict": "NEUTRAL"
+ },
+ "https://paisasmartpk.blogspot.com/p/about-us.html": {
+  "checked": "2026-11-09T10:41:25",
+  "coverage": "Discovered - currently not indexed",
+  "lastCrawl": "",
+  "verdict": "NEUTRAL"
+ },
+ "https://paisasmartpk.blogspot.com/p/contact-us.html": {
+  "checked": "2026-11-09T10:41:25",
+  "coverage": "URL is unknown to Google",
+  "lastCrawl": "",
+  "verdict": "NEUTRAL"
+ },
+ "https://paisasmartpk.blogspot.com/p/disclaimer.html": {
+  "checked": "2026-11-09T10:41:25",
+  "coverage": "Discovered - currently not indexed",
+  "lastCrawl": "",
+  "verdict": "NEUTRAL"
+ },
+ "https://paisasmartpk.blogspot.com/p/privacy-policy.html": {
+  "checked": "2026-11-09T10:41:25",
+  "coverage": "Discovered - currently not indexed",
+  "lastCrawl": "",
+  "verdict": "NEUTRAL"
+ }
+}
