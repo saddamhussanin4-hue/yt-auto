@@ -45,7 +45,8 @@ RULES = (
     "Vary the format (guide, story-led, question and answer, checklist written as prose). "
     "Length 600 to 900 words. HTML only with <p>, <h2>, <strong>, <ul>, <li>. "
     "Title: maximum 48 characters, clear, no clickbait. "
-    "Return JSON with keys: title, html, labels (array of 2 short strings)."
+    "Return JSON with keys: title, html, labels (array of 2 short strings), "
+    "fb_caption (a 2 to 3 sentence Facebook teaser for this post in the same 95 percent English style, ending with a question or a reason to click, plus 3 hashtags, no link, no dashes)."
 )
 
 def rewrite(item):
@@ -113,6 +114,14 @@ for n, item in enumerate(todo):
     body = {"kind": "blogger#post", "title": title, "content": html, "labels": labels}
     post = blogger.posts().insert(blogId=E["BLOG_ID"], body=body, isDraft=False).execute()
     print("Published:", post.get("url"))
+    if n == 0 and E.get("FB_PAGE_TOKEN") and E.get("FB_PAGE_ID"):
+        try:
+            cap = scrub(d.get("fb_caption") or title)
+            fr = requests.post(f"https://graph.facebook.com/v21.0/{E['FB_PAGE_ID']}/feed", timeout=60,
+                               data={"message": cap, "link": post.get("url"), "access_token": E["FB_PAGE_TOKEN"]})
+            print("Facebook:", fr.status_code, fr.json().get("id", fr.text[:200]))
+        except Exception as e:
+            print("Facebook post fail (blog post theek hai):", str(e)[:200])
     with open("published.txt", "a") as f:
         f.write(str(item["id"]) + "\n")
     if n < len(todo) - 1:
