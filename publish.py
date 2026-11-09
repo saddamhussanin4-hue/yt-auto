@@ -31,7 +31,7 @@ def pick_models():
         if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in n and not any(b in n for b in bad):
             names.append(n)
     names.sort(key=lambda n: ("preview" in n, "lite" in n, [-ord(c) for c in n]))
-    return names[:4]
+    return names[:6]
 
 RULES = (
     "You are the editor of 'Smart Penny Life', a personal finance and career blog for young Pakistanis "
@@ -64,7 +64,7 @@ def rewrite(item):
                     params={"key": E["GEMINI_API_KEY"]},
                     json={"contents": [{"parts": [{"text": prompt}]}],
                           "generationConfig": {"responseMimeType": "application/json"}},
-                    timeout=120)
+                    timeout=75)
                 r.raise_for_status()
                 d = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
                 if d.get("title") and len(d.get("html", "")) > 1500:
