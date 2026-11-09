@@ -1,0 +1,119 @@
+import os, re, json, sys, time, requests
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
+
+E = os.environ
+PER_RUN = int(E.get("POSTS_PER_RUN", "4"))
+GAP = int(E.get("GAP_SECONDS", "60"))
+NO_DISCLAIMER = {"Careers", "College", "GoalSetting", "Success", "Motivation", "SelfDevelopment", "TimeManagement"}
+LABELS = {
+    "WealthBuilding": "Wealth Building", "PersonalFinance": "Personal Finance", "MoneyAndFinance": "Personal Finance",
+    "Finance": "Personal Finance", "BusinessAndFinance": "Business", "Debt": "Debt", "DebtConsolidation": "Debt",
+    "Investing": "Investing", "StockMarket": "Investing", "TimeManagement": "Productivity", "GoalSetting": "Self Development",
+    "Success": "Self Development", "Motivation": "Self Development", "Careers": "Career", "College": "Students",
+    "SelfDevelopment": "Self Development", "OnlineBusiness": "Online Business", "Entrepreneurs": "Online Business",
+}
+
+def scrub(t):
+    t = re.sub(r"\s*\u2014\s*", ", ", t)
+    t = re.sub(r"\s*\u2013\s*", "-", t).replace(" - ", ", ")
+    t = re.sub(r"(?i)@?ahm7tech", "", t)
+    return re.sub(r"[ \t]{2,}", " ", t).strip()
+
+def pick_models():
+    r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
+                     params={"key": E["GEMINI_API_KEY"], "pageSize": 200}, timeout=30)
+    r.raise_for_status()
+    bad = ("image", "tts", "live", "audio", "embedding", "robotics", "computer", "thinking", "exp", "learnlm", "gemma", "omni")
+    names = []
+    for m in r.json().get("models", []):
+        n = m["name"].split("/")[-1]
+        if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in n and not any(b in n for b in bad):
+            names.append(n)
+    names.sort(key=lambda n: ("preview" in n, "lite" in n, [-ord(c) for c in n]))
+    return names[:4]
+
+RULES = (
+    "You are the editor of 'Smart Penny Life', a personal finance and career blog for young Pakistanis "
+    "(students, freelancers, young professionals). Rewrite the source article into a completely original post: "
+    "new structure, new wording, new examples. Keep only the general idea of the source. Rules: "
+    "95 percent English, Roman Urdu only in one short closing call to action line. "
+    "Use Pakistani context only where it fits naturally (PKR, freelancing, students, local jobs). "
+    "Remove every US-specific detail (dollars, US laws, US institutions, US companies) and use general or Pakistan-relevant advice instead. "
+    "Never invent statistics, interest rates, laws, prices or company names; if unsure, speak in general terms. "
+    "Never use em dashes or en dashes. Avoid robotic bullet lists: write mostly flowing paragraphs, at most one short list. "
+    "Vary the format (guide, story-led, question and answer, checklist written as prose). "
+    "Length 600 to 900 words. HTML only with <p>, <h2>, <strong>, <ul>, <li>. "
+    "Title: maximum 48 characters, clear, no clickbait. "
+    "Return JSON with keys: title, html, labels (array of 2 short strings)."
+)
+
+def rewrite(item):
+    prompt = f"{RULES}\n\nSOURCE TITLE: {item['title']}\nSOURCE TEXT:\n{item['body'][:9000]}"
+    last = None
+    for attempt in range(5):
+        try:
+            models = pick_models()
+        except Exception as e:
+            models, last = [], e
+        for model in models:
+            try:
+                r = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                    params={"key": E["GEMINI_API_KEY"]},
+                    json={"contents": [{"parts": [{"text": prompt}]}],
+                          "generationConfig": {"responseMimeType": "application/json"}},
+                    timeout=120)
+                r.raise_for_status()
+                d = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+                if d.get("title") and len(d.get("html", "")) > 1500:
+                    print("Gemini model:", model)
+                    return d
+                last = Exception("output chhota ya khali")
+            except Exception as e:
+                last = e
+                print("Model fail:", model, str(e)[:120])
+        wait = 20 * (attempt + 1)
+        print(f"AI busy, {wait}s baad dobara ({attempt+1}/5)")
+        time.sleep(wait)
+    raise last or Exception("no model")
+
+def clean_title(t):
+    t = scrub(re.sub(r"<[^>]+>", "", t)).strip(" .:")
+    if len(t) > 50:
+        t = t[:50].rsplit(" ", 1)[0].strip(" ,:-")
+    return t
+
+creds = Credentials(None, refresh_token=E["BLOGGER_REFRESH_TOKEN"], token_uri="https://oauth2.googleapis.com/token",
+                    client_id=E["CLIENT_ID"], client_secret=E["CLIENT_SECRET"],
+                    scopes=["https://www.googleapis.com/auth/blogger"])
+blogger = build("blogger", "v3", credentials=creds)
+
+done = set(l.strip() for l in open("published.txt") if l.strip())
+queue = [json.loads(l) for l in open("queue.jsonl", encoding="utf-8")]
+todo = [q for q in queue if str(q["id"]) not in done][:PER_RUN]
+if not todo:
+    print("Queue khatam. Kaam mukammal.")
+    sys.exit(0)
+
+for n, item in enumerate(todo):
+    print(f"--- Article {item['id']} ({item['folder']}): {item['title']}")
+    try:
+        d = rewrite(item)
+    except Exception as e:
+        print("AI fail, is run me ruk raha hun:", str(e)[:200])
+        sys.exit(1)
+    title = clean_title(d["title"])
+    html = scrub(d["html"])
+    if item["folder"] not in NO_DISCLAIMER:
+        html += "<p><em>This article is for educational purposes only and is not financial advice.</em></p>"
+    labels = [LABELS.get(item["folder"], "General")]
+    labels += [scrub(x) for x in d.get("labels", [])][:2]
+    labels = list(dict.fromkeys(l for l in labels if l))
+    body = {"kind": "blogger#post", "title": title, "content": html, "labels": labels}
+    post = blogger.posts().insert(blogId=E["BLOG_ID"], body=body, isDraft=False).execute()
+    print("Published:", post.get("url"))
+    with open("published.txt", "a") as f:
+        f.write(str(item["id"]) + "\n")
+    if n < len(todo) - 1:
+        time.sleep(GAP)
