@@ -66,7 +66,7 @@ PAGES = {
 """,
 }
 
-existing = {p["title"] for p in b.pages().list(blogId=BLOG, status=["live", "draft"]).execute().get("items", [])}
+existing = {p["title"] for p in b.pages().list(blogId=BLOG, status=["LIVE", "DRAFT"]).execute().get("items", [])}
 for title, html in PAGES.items():
     if title in existing:
         print("Already exists:", title)
