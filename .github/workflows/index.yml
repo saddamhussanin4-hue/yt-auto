@@ -1,0 +1,32 @@
+name: Weekly Index Report
+on:
+  schedule:
+    - cron: "41 4 * * 0"   # Sunday 9:41 AM Pakistan
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-api-python-client google-auth requests
+      - run: python -u index_report.py
+        env:
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOG_ID: ${{ secrets.BLOG_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "blog-bot"
+          git config user.email "blog-bot@users.noreply.github.com"
+          git add index_state.json INDEX_REPORT.md 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "index report" && git pull --rebase && git push)
