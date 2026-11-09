@@ -114,10 +114,10 @@ for n, item in enumerate(todo):
     body = {"kind": "blogger#post", "title": title, "content": html, "labels": labels}
     post = blogger.posts().insert(blogId=E["BLOG_ID"], body=body, isDraft=False).execute()
     print("Published:", post.get("url"))
-    if n == 0 and E.get("FB_PAGE_TOKEN") and E.get("FB_PAGE_ID"):
+    if n == 0 and E.get("FB_PAGE_TOKEN"):
         try:
             cap = scrub(d.get("fb_caption") or title)
-            fr = requests.post(f"https://graph.facebook.com/v21.0/{E['FB_PAGE_ID']}/feed", timeout=60,
+            fr = requests.post("https://graph.facebook.com/v21.0/me/feed", timeout=60,
                                data={"message": cap, "link": post.get("url"), "access_token": E["FB_PAGE_TOKEN"]})
             print("Facebook:", fr.status_code, fr.json().get("id", fr.text[:200]))
         except Exception as e:
