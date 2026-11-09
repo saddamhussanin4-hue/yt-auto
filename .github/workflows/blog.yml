@@ -22,17 +22,19 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install google-api-python-client google-auth requests
-      - run: python publish.py
+      - run: python -u publish.py
         env:
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
           BLOG_ID: ${{ secrets.BLOG_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: "61596523883679"
       - name: Save progress
         if: always()
         run: |
           git config user.name "blog-bot"
           git config user.email "blog-bot@users.noreply.github.com"
           git add published.txt
-          git diff --cached --quiet || (git commit -m "published" && git push)
+          git diff --cached --quiet || (git commit -m "published" && git pull --rebase && git push)
