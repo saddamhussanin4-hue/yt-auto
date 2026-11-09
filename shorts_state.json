@@ -1,0 +1,45 @@
+{
+ "1OQ29R8CxMVISXzQbO8q0xNY2_QN9L48Z": {
+  "done": [
+   0
+  ],
+  "name": "12 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn what keyframing is and how it locks and changes clip properties over time in DaVinci Resolve. Master this essential video editing technique to create dynamic animations. #DaVinciResolve #VideoEditing #Keyframing #EditingTips",
+    "end": 60.0,
+    "hook": "What is Keyframing?",
+    "start": 14.0,
+    "title": "Understanding Keyframing Basics in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Use keyframes on the cropping controls to create an elegant letterbox opening effect for your videos. Follow this step-by-step tutorial in DaVinci Resolve. #DaVinciResolve #EditingTutorial #Filmmaking #VideoEffects",
+    "end": 180.0,
+    "hook": "Cinematic Crop Animation Trick",
+    "start": 133.0,
+    "title": "How to Create a Cinematic Crop Opening Effect #Shorts"
+   },
+   {
+    "description": "Learn how to use Retime Controls and speed points to speed ramp your clips seamlessly. Create engaging speed transitions in just a few clicks. #SpeedRamp #DaVinciResolve #VideoEditing #FilmmakingTips",
+    "end": 390.0,
+    "hook": "Easy Speed Ramping Trick",
+    "start": 340.0,
+    "title": "How to Speed Ramp Footage in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Stop using choppy speed ramps and learn how to use Ease In and Ease Out keyframe curves. Smooth out speed changes for a professional look. #VideoEditing #DaVinciResolve #SpeedRamping #Filmmaking",
+    "end": 560.0,
+    "hook": "Smooth Speed Ramps Fast",
+    "start": 515.0,
+    "title": "How to Get Ultra Smooth Speed Ramps in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Create popular travel-style zoom in transitions using keyframes in DaVinci Resolve. Learn how to align zoom keyframes across clip cuts effectively. #TransitionEffects #DaVinciResolve #VideoEditing #TravelVlog",
+    "end": 1050.0,
+    "hook": "Pro Zoom Transition Effect",
+    "start": 998.0,
+    "title": "How to Create a Seamless Zoom Transition in DaVinci Resolve #Shorts"
+   }
+  ]
+ }
+}
