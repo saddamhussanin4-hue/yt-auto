@@ -28,6 +28,8 @@ jobs:
           UPLOADED_FOLDER_ID: ${{ secrets.UPLOADED_FOLDER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           COURSE_NAME: ${{ secrets.COURSE_NAME }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: "1426537710545244"
       - name: Save progress
         if: always()
         run: |
