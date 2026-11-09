@@ -1,4 +1,4 @@
-name: YouTube Shorts
+name: YouTube Shorts  # schedule re-register
 on:
   schedule:
     - cron: "23 4 * * *"    # 9:23 AM Pakistan
