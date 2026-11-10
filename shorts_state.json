@@ -1,4 +1,47 @@
 {
+ "11g1lLvgkzjcQ5D-GIbQPwmia3rCJ6pYQ": {
+  "done": [
+   0
+  ],
+  "name": "13 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Smooth out cuts between clips using simple drag-and-drop video transitions in DaVinci Resolve. Learn how to preview and customize transition speeds for seamless edits. #DaVinciResolve #VideoEditing #VideoTransitions #Filmmaking",
+    "end": 205.0,
+    "hook": "Easily Add Video Transitions",
+    "start": 155.0,
+    "title": "Master Video Transitions in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Learn how adjustment clips allow you to apply effects, crops, and color grades across multiple timeline clips instantly. Streamline your editing workflow with this powerful DaVinci Resolve technique. #DaVinciResolve #VideoEditing #VideoEditingTips #Filmmaking",
+    "end": 473.0,
+    "hook": "Master Adjustment Clips Fast",
+    "start": 425.0,
+    "title": "How to Edit Faster with Adjustment Clips in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Keyframe zoom blur effects to create seamless and energetic transitions between clips. This quick trick adds a professional punch to your video edits. #DaVinciResolve #VideoEditing #Transitions #EditingTutorial",
+    "end": 624.0,
+    "hook": "Create Smooth Zoom Blur Transitions",
+    "start": 574.0,
+    "title": "Create Dynamic Zoom Blur Transitions in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Duplicate your vertical clip, scale the background layer, and apply Gaussian blur for a polished widescreen look. Perfect for inserting vertical footage into YouTube or cinema videos. #DaVinciResolve #VideoEditing #ContentCreation #EditingTips",
+    "end": 788.0,
+    "hook": "Fix Vertical Videos Widescreen",
+    "start": 735.0,
+    "title": "How to Fit Vertical Video in Horizontal Timeline Perfectly #Shorts"
+   },
+   {
+    "description": "Use DaVinci Resolve's Smooth Cut to generate missing frames and eliminate awkward jump cuts in talking head videos. Make your edits look like one continuous take effortlessly. #DaVinciResolve #VideoEditing #SmoothCut #EditingTricks",
+    "end": 1028.0,
+    "hook": "Hide Jump Cuts Seamlessly",
+    "start": 980.0,
+    "title": "Magic Smooth Cut Effect in DaVinci Resolve #Shorts"
+   }
+  ]
+ },
  "1OQ29R8CxMVISXzQbO8q0xNY2_QN9L48Z": {
   "done": [
    0,
