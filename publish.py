@@ -21,9 +21,12 @@ def scrub(t):
     t = re.sub(r"(?i)@?ahm7tech", "", t)
     return re.sub(r"[ \t]{2,}", " ", t).strip()
 
+KEYS = [E[k] for k in ["GEMINI_API_KEY"] + [f"GEMINI_API_KEY_{i}" for i in range(2, 6)] if E.get(k)]
+print("Gemini keys:", len(KEYS))
+
 def pick_models():
     r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
-                     params={"key": E["GEMINI_API_KEY"], "pageSize": 200}, timeout=30)
+                     params={"key": KEYS[0], "pageSize": 200}, timeout=30)
     r.raise_for_status()
     bad = ("image", "tts", "live", "audio", "embedding", "robotics", "computer", "thinking", "exp", "learnlm", "gemma", "omni")
     names = []
@@ -60,11 +63,11 @@ def rewrite(item):
             models = pick_models()
         except Exception as e:
             models, last = [], e
-        for model in [m for m in models if m not in DEAD]:
+        for key, model in [(k, m) for k in KEYS for m in models if m not in DEAD]:
             try:
                 r = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                    params={"key": E["GEMINI_API_KEY"]},
+                    params={"key": key},
                     json={"contents": [{"parts": [{"text": prompt}]}],
                           "generationConfig": {"responseMimeType": "application/json"}},
                     timeout=75)
@@ -73,12 +76,12 @@ def rewrite(item):
                 r.raise_for_status()
                 d = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
                 if d.get("title") and len(d.get("html", "")) > 1500:
-                    print("Gemini model:", model)
+                    print("Gemini model:", model, "| key", KEYS.index(key) + 1)
                     return d
                 last = Exception("output chhota ya khali")
             except Exception as e:
                 last = e
-                print("Model fail:", model, str(e)[:120])
+                print("Model fail:", model, "key", KEYS.index(key) + 1, str(e)[:100])
         wait = 30 * (attempt + 1)
         print(f"AI busy, {wait}s baad dobara ({attempt+1}/5)")
         time.sleep(wait)
