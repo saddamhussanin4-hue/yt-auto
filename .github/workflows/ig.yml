@@ -1,0 +1,39 @@
+name: Instagram Posts
+on:
+  schedule:
+    - cron: "53 4 * * *"     # 9:53 AM Pakistan
+    - cron: "53 8 * * *"     # 1:53 PM
+    - cron: "53 12 * * *"    # 5:53 PM
+    - cron: "53 15 * * *"    # 8:53 PM
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+jobs:
+  ig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-api-python-client google-auth requests
+      - run: python -u ig.py
+        env:
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOG_ID: ${{ secrets.BLOG_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: "17841430489817187"
+      - name: Save progress
+        if: always()
+        run: |
+          git config user.name "ig-bot"
+          git config user.email "ig-bot@users.noreply.github.com"
+          touch ig_state.json
+          git add ig_state.json
+          git diff --cached --quiet || (git commit -m "instagram progress" && git pull --rebase && git push)
