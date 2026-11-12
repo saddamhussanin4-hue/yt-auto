@@ -44,6 +44,49 @@
    }
   ]
  },
+ "122vepkeoQtnZ2wQRJ4EcVOilcwED7Vjx": {
+  "done": [
+   0
+  ],
+  "name": "14 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to combine multiple video clips into a single compound clip in DaVinci Resolve. This technique instantly simplifies your timeline and makes complex edits much easier to manage. #DaVinciResolve #VideoEditing #EditingTips #PostProduction",
+    "end": 44.0,
+    "hook": "Master DaVinci Compound Clips",
+    "start": 4.0,
+    "title": "How to Clean Up Your Timeline in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Using compound clips allows you to apply color grading and effects across multiple clips simultaneously. Keep your project organized while saving precious time during post-production. #DaVinciResolve #ColorGrading #VideoEditing #Tutorial",
+    "end": 73.0,
+    "hook": "Edit Multiple Clips Faster",
+    "start": 30.0,
+    "title": "The Secret to Faster Editing in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Cluttered timelines can slow down your entire video editing workflow significantly. Discover how turning grouped clips into compound clips keeps your workspace neat and focused. #DaVinciResolve #EditingHacks #TimelineManagement #Filmmaking",
+    "end": 88.0,
+    "hook": "Fix Messy Video Timelines",
+    "start": 44.0,
+    "title": "Stop Editing Messy Timelines Right Now #Shorts"
+   },
+   {
+    "description": "Modifying individual video clips one by one is time-consuming and inefficient. Grouping your elements into a compound clip lets you apply global adjustments effortlessly. #DaVinciResolve #VideoEditingTips #Filmmakers #Workflow",
+    "end": 103.0,
+    "hook": "Transform Your Entire Video",
+    "start": 55.0,
+    "title": "Apply Effects Across Clips in Seconds #Shorts"
+   },
+   {
+    "description": "Need to tweak a specific clip inside a compound group without starting over? Use decompose in place or open the compound clip in a separate timeline for easy adjustments. #DaVinciResolve #VideoEditing #TechTips #Tutorial",
+    "end": 115.0,
+    "hook": "Unpack DaVinci Compound Clips",
+    "start": 73.0,
+    "title": "How to Edit Inside a Compound Clip #Shorts"
+   }
+  ]
+ },
  "1OQ29R8CxMVISXzQbO8q0xNY2_QN9L48Z": {
   "done": [
    0,
