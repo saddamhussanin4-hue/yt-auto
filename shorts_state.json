@@ -133,5 +133,48 @@
     "title": "How to Create a Seamless Zoom Transition in DaVinci Resolve #Shorts"
    }
   ]
+ },
+ "1fs5s02jyuwT_VcjcuoHZENgJl1WEbrSR": {
+  "done": [
+   0
+  ],
+  "name": "15 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to enable voiceover recording and set countdown timers in DaVinci Resolve. This feature allows you to record commentary directly onto your timeline. #DaVinciResolve #VideoEditing #Voiceover #EditingTips",
+    "end": 52.0,
+    "hook": "Record Voiceovers for Free",
+    "start": 3.0,
+    "title": "How to Record Voiceovers in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Configure your mic inputs and countdowns easily in DaVinci Resolve before recording audio. Perfect for adding voiceovers to your video timeline efficiently. #VideoEditing #DaVinciResolve #AudioTips #ContentCreation",
+    "end": 52.0,
+    "hook": "Voiceover Setup Guide",
+    "start": 10.0,
+    "title": "Quick Voiceover Setup in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Connect and route external mics inside DaVinci Resolve with just a few clicks. Streamline your voiceover workflow directly on the timeline. #DaVinciResolve #AudioRecording #EditingHacks #Filmmaking",
+    "end": 78.0,
+    "hook": "Connect Mics Easily",
+    "start": 33.0,
+    "title": "Selecting Audio Inputs in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Specify exactly which audio track your voiceover records onto in DaVinci Resolve. Stay organized while recording live audio over your footage. #DaVinciResolve #VideoEditing #AudioEditing #Filmmaking",
+    "end": 121.0,
+    "hook": "Choose Your Audio Track",
+    "start": 77.0,
+    "title": "How to Track Lock Voiceovers in Resolve #Shorts"
+   },
+   {
+    "description": "Record audio in real time while watching your timeline play back in DaVinci Resolve. It is super handy when adding commentary to video cuts. #DaVinciResolve #Voiceover #VideoEditing #PostProduction",
+    "end": 134.0,
+    "hook": "Record Voiceover Live",
+    "start": 91.0,
+    "title": "Live Voiceover Recording Trick in Resolve #Shorts"
+   }
+  ]
  }
 }
