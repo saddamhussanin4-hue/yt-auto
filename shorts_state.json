@@ -134,6 +134,49 @@
    }
   ]
  },
+ "1UVSQg9DbELJ7UPugF6I3ERFxAZTrmwiJ": {
+  "done": [
+   0
+  ],
+  "name": "16 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to quickly add and adjust basic titles on your timeline in DaVinci Resolve. Easily customize text duration and add smooth fade effects in seconds. #DaVinciResolve #VideoEditing #EditingTips #Filmmaking",
+    "end": 56.0,
+    "hook": "Master basic titles in DaVinci",
+    "start": 18.0,
+    "title": "The Easiest Way to Add Titles in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Adding a subtle drop shadow makes your text stand out cleanly against any video background. Adjust the X and Y offset alongside opacity to achieve the perfect look. #DaVinciResolve #TextEffects #VideoEditing #EditingTutorial",
+    "end": 161.0,
+    "hook": "Make text pop with shadow",
+    "start": 121.0,
+    "title": "Make Your Text Look Professional with Drop Shadows #Shorts"
+   },
+   {
+    "description": "Did you know you can style multiple lines of text completely independently in DaVinci Resolve? Change fonts, colors, and sizes without affecting other words in your title block. #DaVinciResolve #VideoEditing #MotionGraphics #EditingHacks",
+    "end": 325.0,
+    "hook": "Secret multi text feature revealed",
+    "start": 289.0,
+    "title": "Style Multiple Texts in One Title Generator #Shorts"
+   },
+   {
+    "description": "Unlock 3D perspective by adjusting axis rotation inside the layout settings. Rotate your titles along the X, Y, and Z axes to create dynamic text angles. #DaVinciResolve #3DText #VideoEditing #MotionDesign",
+    "end": 375.0,
+    "hook": "Create 3D text in seconds",
+    "start": 340.0,
+    "title": "How to Create 3D Text Rotation in DaVinci #Shorts"
+   },
+   {
+    "description": "Animate any title sliding onto the screen using position keyframes and the graph editor. In just a few clicks, you can turn flat titles into smooth motion graphics. #DaVinciResolve #Keyframing #TextAnimation #VideoEditing",
+    "end": 500.0,
+    "hook": "Animate text in two seconds",
+    "start": 461.0,
+    "title": "Instant Smooth Text Animation with Keyframes #Shorts"
+   }
+  ]
+ },
  "1fs5s02jyuwT_VcjcuoHZENgJl1WEbrSR": {
   "done": [
    0,
