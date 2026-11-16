@@ -179,6 +179,49 @@
    }
   ]
  },
+ "1XFJvzps12HcqNKVw2q_0vxJNvX-cd2Lt": {
+  "done": [
+   0
+  ],
+  "name": "17 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Discover how to easily add drop shadow effects to any text animation in DaVinci Resolve. Customize shadow strength, blur, angle, and distance to make your titles pop. #DaVinciResolve #VideoEditing #VideoEditingTips #TextEffects",
+    "end": 88.0,
+    "hook": "Add Drop Shadows To Text",
+    "start": 35.0,
+    "title": "How to Add Drop Shadows to Text in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Learn how to apply video transitions directly onto text boxes in DaVinci Resolve. Give your title cards dynamic entrance animations with a simple drag and drop. #DaVinciResolve #TextAnimation #VideoEditing #EditingHacks",
+    "end": 185.0,
+    "hook": "Animate Text With Transitions",
+    "start": 130.0,
+    "title": "Animate Any Text Using Video Transitions in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Explore the vast library of animated title presets available inside DaVinci Resolve. Easily customize colors, text, and backgrounds to match your video's aesthetic. #DaVinciResolve #VideoEditing #MotionGraphics #EditingTutorial",
+    "end": 275.0,
+    "hook": "Customize Animated Titles",
+    "start": 230.0,
+    "title": "Customize Pre-Made Animated Titles in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Learn how to add and manage a dedicated subtitle track in DaVinci Resolve free version. Easily align captions with your audio and style them just like standard text blocks. #DaVinciResolve #Subtitles #VideoEditing #VideoCaptions",
+    "end": 345.0,
+    "hook": "Add Manual Subtitles Easily",
+    "start": 292.0,
+    "title": "How to Add a Subtitle Track in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Upgrade your video captions by applying animated subtitle templates directly to your subtitle track. Give your captions styled motion and personality in just a few clicks. #DaVinciResolve #Subtitles #VideoEditing #CaptionsAnimation",
+    "end": 423.0,
+    "hook": "Animated Subtitles Trick",
+    "start": 372.0,
+    "title": "Create Animated Subtitles in DaVinci Resolve #Shorts"
+   }
+  ]
+ },
  "1fs5s02jyuwT_VcjcuoHZENgJl1WEbrSR": {
   "done": [
    0,
