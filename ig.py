@@ -9,7 +9,7 @@ from googleapiclient.discovery import build
 
 E = os.environ
 G = "https://graph.facebook.com/v21.0"
-IG, TOK = E["IG_USER_ID"], E["FB_PAGE_TOKEN"]
+IG, TOK = E.get("IG_USER_ID"), E.get("FB_PAGE_TOKEN")
 
 try:
     state = json.load(open("ig_state.json"))
@@ -45,20 +45,32 @@ tags = " ".join("#" + re.sub(r"[^A-Za-z0-9]", "", l) for l in (pick.get("labels"
 caption = (f"{pick['title']}\n\n{teaser}\n\nPoora article parhne ke liye bio mein link 👆\n\n"
            f"#paisasmart #personalfinance #pakistan #moneytips #savingmoney {tags}").strip()[:2150]
 
-c = requests.post(f"{G}/{IG}/media", timeout=60,
-                  data={"image_url": image(pick), "caption": caption, "access_token": TOK}).json()
-if "id" not in c:
-    print("Container fail:", json.dumps(c)[:300])
-    raise SystemExit(1)
-for _ in range(20):
-    s = requests.get(f"{G}/{c['id']}", params={"fields": "status_code", "access_token": TOK}, timeout=30).json()
-    if s.get("status_code") in ("FINISHED", "ERROR"):
-        break
-    time.sleep(5)
-r = requests.post(f"{G}/{IG}/media_publish", timeout=60, data={"creation_id": c["id"], "access_token": TOK}).json()
-print("Instagram:", pick["title"], "|", json.dumps(r)[:200])
-if "id" in r:
-    state["posted"].append(pick["id"])
+# Meta Graph API block ki wajah se ab post seedha Instagram nahi jaati.
+# Post ek Google Sheet ("Paisa Smart IG Queue") mein nayi row banti hai,
+# Zapier us row ko utha ke Instagram for Business pe publish karta hai.
+dc = Credentials(None, refresh_token=E["REFRESH_TOKEN"], token_uri="https://oauth2.googleapis.com/token",
+                 client_id=E["CLIENT_ID"], client_secret=E["CLIENT_SECRET"],
+                 scopes=["https://www.googleapis.com/auth/drive"])
+drive = build("drive", "v3", credentials=dc)
+sheets = build("sheets", "v4", credentials=dc)
+NAME = "Paisa Smart IG Queue"
+found = drive.files().list(q=f"name = '{NAME}' and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false",
+                           fields="files(id)").execute().get("files", [])
+if found:
+    sid = found[0]["id"]
+else:
+    sid = sheets.spreadsheets().create(body={"properties": {"title": NAME}, "sheets": [{"properties": {"title": "Queue"}}]},
+                                       fields="spreadsheetId").execute()["spreadsheetId"]
+    sheets.spreadsheets().values().update(spreadsheetId=sid, range="Queue!A1:D1", valueInputOption="RAW",
+                                          body={"values": [["image_url", "caption", "title", "post_id"]]}).execute()
+    print("Sheet bani:", NAME)
+if E.get("IG_SETUP_ONLY"):
+    print("Setup only, koi post queue nahi hui")
+    raise SystemExit(0)
+
+sheets.spreadsheets().values().append(spreadsheetId=sid, range="Queue!A:D", valueInputOption="RAW",
+                                      insertDataOption="INSERT_ROWS",
+                                      body={"values": [[image(pick), caption, pick["title"], pick["id"]]]}).execute()
+state["posted"].append(pick["id"])
 json.dump(state, open("ig_state.json", "w"), indent=1)
-if "id" not in r:
-    raise SystemExit(1)
+print("Instagram queue (Zapier) me gaya:", pick["title"])
