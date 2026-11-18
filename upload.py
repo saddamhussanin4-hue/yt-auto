@@ -96,8 +96,8 @@ try:
     tags = [str(t) for t in m.get("tags", [])][:10]
     thumb_text = str(m.get("thumb_text", "")).strip()
 except Exception as e:
-    print("AI 5 koshish ke baad bhi fail. Kharab title se bachne ke liye upload nahi kiya. Video folder me hi hai, agla slot dobara try karega:", str(e)[:200])
-    sys.exit(1)
+    print("::warning::AI 5 koshish ke baad bhi fail. Kharab title se bachne ke liye upload nahi kiya. Video folder me hi hai, agla slot dobara try karega:", str(e)[:200])
+    sys.exit(0)
 
 def scrub(t):
     t = re.sub(r"(?i)@?ahm7tech", "", t)
