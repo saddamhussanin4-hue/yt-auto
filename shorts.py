@@ -116,8 +116,8 @@ if not entry["segments"]:
             break
         time.sleep(30 * (attempt + 1))
     if not entry["segments"]:
-        print("AI fail, agle run me dobara:", str(last)[:200])
-        sys.exit(1)
+        print("::warning::AI fail, agle run me dobara:", str(last)[:200])
+        sys.exit(0)
     save()
 
 seg_i = next((i for i in range(len(entry["segments"])) if i not in entry["done"]), None)
