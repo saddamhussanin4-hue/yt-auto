@@ -127,7 +127,11 @@ for v in todo:
                                     "categoryId": sn.get("categoryId", "27"), "tags": sn.get("tags", [])}}
     if sn.get("defaultLanguage"):
         body["snippet"]["defaultLanguage"] = sn["defaultLanguage"]
-    yt.videos().update(part="snippet", body=body).execute()
+    try:
+        yt.videos().update(part="snippet", body=body).execute(num_retries=3)
+    except Exception as e:
+        print("::warning::YouTube update fail, agle run me dobara:", str(e)[:200])
+        continue
     print("Chapters added:", len(chs))
     state[vid] = {"done": True}
     save()
