@@ -89,6 +89,49 @@
    }
   ]
  },
+ "1Hdxt2UuReoDhC9VxvtiuBMu7Pes_yCl1": {
+  "done": [
+   0
+  ],
+  "name": "18 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Heavy animations and color grading can quickly slow down your editing timeline to a crawl. Learn how proxy files can save your system from processing bulky original camera files. #DaVinciResolve #VideoEditing #VideoEditingTips #TechHacks",
+    "end": 46.0,
+    "hook": "Why Video Playback Lags",
+    "start": 2.0,
+    "title": "Why Your Video Editor Is Lagging #Shorts"
+   },
+   {
+    "description": "Proxies let you edit seamlessly using lightweight files without any playback stutter or lag. When it is time to export, DaVinci Resolve automatically switches back to your original camera files. #DaVinciResolve #VideoEditor #FilmEditing #PostProduction",
+    "end": 96.0,
+    "hook": "Edit Smoothly, Export 4K",
+    "start": 46.0,
+    "title": "Edit Fast Without Losing Quality #Shorts"
+   },
+   {
+    "description": "Creating proxy media for an entire folder in DaVinci Resolve takes just a couple of clicks. This offline workflow keeps your system running fast while editing heavy 4K footage. #DaVinciResolveTutorial #VideoEditingHacks #WorkflowTips #ContentCreator",
+    "end": 147.0,
+    "hook": "Generate Proxies in Seconds",
+    "start": 98.0,
+    "title": "How to Create Proxies in DaVinci #Shorts"
+   },
+   {
+    "description": "Find out how to instantly check if your timeline clip is running original camera footage or lightweight proxy media. Spotting the proxy icon confirms you are getting optimal playback performance. #DaVinciResolve #TimelineTips #VideoEditor #FilmSchool",
+    "end": 189.0,
+    "hook": "Is Your Proxy Working?",
+    "start": 150.0,
+    "title": "How to Check Your Proxy Media #Shorts"
+   },
+   {
+    "description": "If your generated proxies are not playing back, your playback settings might still be set to original media. Toggle your handling options to prefer proxies for instant real-time playback. #DaVinciResolve #EditingTips #SmoothPlayback #CreatorTools",
+    "end": 235.0,
+    "hook": "Turn On Proxy Playback",
+    "start": 189.0,
+    "title": "Can't See Proxies? Fix It! #Shorts"
+   }
+  ]
+ },
  "1OQ29R8CxMVISXzQbO8q0xNY2_QN9L48Z": {
   "done": [
    0,
