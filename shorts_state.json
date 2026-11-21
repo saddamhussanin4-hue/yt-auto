@@ -89,6 +89,49 @@
    }
   ]
  },
+ "12LJG-B-se1akEBfV4S60RNZxvSLUnF6n": {
+  "done": [
+   0
+  ],
+  "name": "19 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to copy and paste clips between multiple open timelines effortlessly in DaVinci Resolve. Using stacked timelines will dramatically speed up your video editing workflow. #DaVinciResolve #VideoEditing #TimelineTips #Filmmaking",
+    "end": 134.0,
+    "hook": "Edit Faster with Stacked Timelines",
+    "start": 83.0,
+    "title": "How to Use Stacked Timelines in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Stack your timelines vertically in DaVinci Resolve to easily drag and duplicate clips between layers. This multi-layer view helps you edit complex projects faster than ever. #DaVinciResolve #EditingHacks #TimelineTips #VideoEditing",
+    "end": 200.0,
+    "hook": "Multi-Layer Timeline Drag & Drop",
+    "start": 153.0,
+    "title": "Secret DaVinci Resolve Timeline Trick! #Shorts"
+   },
+   {
+    "description": "Turn on Dynamic Project Switching to seamlessly jump between multiple project files without saving and closing. Easily copy assets across different DaVinci Resolve projects in seconds. #DaVinciResolve #EditingTips #PostProduction #VideoEditing",
+    "end": 274.0,
+    "hook": "Switch Projects Instantly in DaVinci",
+    "start": 225.0,
+    "title": "Switch Between Projects Instantly in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Create backup timelines before making major edits so you never lose your original cut. Learn how to quickly duplicate and organize timeline versions in DaVinci Resolve. #DaVinciResolve #VideoEditing #TimelineBackup #Filmmaking",
+    "end": 361.0,
+    "hook": "Never Lose Timeline Edits Again",
+    "start": 320.0,
+    "title": "Always Duplicate Your Timelines in DaVinci Resolve! #Shorts"
+   },
+   {
+    "description": "Accidental deletes happen to every editor, but DaVinci Resolve automatically saves timeline backups. Restore previous versions side-by-side to recover lost clips without losing current progress. #DaVinciResolve #VideoEditingTips #BackupRestore #EditingHacks",
+    "end": 478.0,
+    "hook": "Restore Deleted Edits Easily",
+    "start": 423.0,
+    "title": "How to Recover Deleted Work in DaVinci Resolve #Shorts"
+   }
+  ]
+ },
  "1Hdxt2UuReoDhC9VxvtiuBMu7Pes_yCl1": {
   "done": [
    0,
