@@ -314,6 +314,49 @@
    }
   ]
  },
+ "1XpI3ECbT0Ge356OhIYxCdipOj1pL11vr": {
+  "done": [
+   0
+  ],
+  "name": "20 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Isolate vocals and erase background noise instantly using DaVinci Resolve's AI Voice Isolation. Easily adjust the intensity slider to keep natural ambient audio. #DaVinciResolve #VideoEditing #AudioEditing #Filmmaking",
+    "end": 86.0,
+    "hook": "Clean Noise With One Click",
+    "start": 35.0,
+    "title": "How to Instantly Remove Background Noise in DaVinci #Shorts"
+   },
+   {
+    "description": "Remove background instruments or isolate vocals instantly with the AI Music Remixer in DaVinci Resolve. Simply toggle stems on or off to create clean voiceovers or instrumentals. #DaVinciResolve #MusicEditing #AudioTips #VideoEditing",
+    "end": 197.0,
+    "hook": "Separate Vocals & Music AI",
+    "start": 146.0,
+    "title": "Isolate Vocals or Mute Music with AI in DaVinci #Shorts"
+   },
+   {
+    "description": "Need your background music to match a longer video clip? DaVinci Resolve AI Music Editor seamlessly loops and retimes music tracks automatically. #DaVinciResolve #EditingHacks #PostProduction #VideoEditing",
+    "end": 285.0,
+    "hook": "Auto Stretch Any Music Track",
+    "start": 233.0,
+    "title": "How to Seamlessly Stretch Song Length in DaVinci #Shorts"
+   },
+   {
+    "description": "Stop manually finding beats in your music tracks when editing videos. Use AI Beats Detect in DaVinci Resolve to instantly generate marker lines for every beat. #DaVinciResolve #EditingTips #VideoEditing #ShortsTutorial",
+    "end": 471.0,
+    "hook": "Auto Detect Music Beats",
+    "start": 424.0,
+    "title": "Cut Videos on the Beat Automatically in DaVinci #Shorts"
+   },
+   {
+    "description": "Easily change voices in your videos using DaVinci Resolve's AI Voice Conversion tool. Train custom voice models or choose pre-set options to alter dialogue in Fairlight. #DaVinciResolve #Fairlight #AITools #VoiceChanger",
+    "end": 650.0,
+    "hook": "AI Voice Changer Effect",
+    "start": 600.0,
+    "title": "Transform Any Voice Using AI in DaVinci Resolve #Shorts"
+   }
+  ]
+ },
  "1fs5s02jyuwT_VcjcuoHZENgJl1WEbrSR": {
   "done": [
    0,
