@@ -403,5 +403,48 @@
     "title": "Live Voiceover Recording Trick in Resolve #Shorts"
    }
   ]
+ },
+ "1vxdInO80TFYf3FrhfNaKsIN80kaJrkVq": {
+  "done": [
+   0
+  ],
+  "name": "21 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to define specific timeline segments using in and out points in DaVinci Resolve. This ensures your subtitles generate only for your intended video range. #DaVinciResolve #VideoEditing #Subtitles #TechTips",
+    "end": 70.0,
+    "hook": "Define Subtitle Export Range",
+    "start": 34.0,
+    "title": "How to Set In and Out Points for Subtitles in DaVinci #Shorts"
+   },
+   {
+    "description": "Speed up your workflow using DaVinci Resolve's built-in AI tool to generate auto subtitles. Adjust languages and line character limits effortlessly. #DaVinciResolve #AITools #VideoEditing #Subtitles",
+    "end": 125.0,
+    "hook": "Auto-Generate AI Subtitles",
+    "start": 70.0,
+    "title": "How to Auto-Generate AI Subtitles in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Tired of default text animations on your subtitle track in DaVinci Resolve? Here is how to delete Fusion subtitle animations and reset to clean text. #DaVinciResolve #VideoEditing #SubtitleTips #EditingHacks",
+    "end": 283.0,
+    "hook": "Remove Subtitle Animations",
+    "start": 242.0,
+    "title": "How to Remove Unwanted Subtitle Animations in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Stop changing all captions at once when you only want to highlight one word or line. Use Customize Captions in DaVinci Resolve to make specific subtitles pop. #DaVinciResolve #VideoEditing #Subtitles #EditingTips",
+    "end": 338.0,
+    "hook": "Customize One Caption Line",
+    "start": 283.0,
+    "title": "How to Customize a Single Subtitle Line in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "AI captions aren't perfect, especially with names or non-English words. Learn how to quickly fix spelling errors directly in DaVinci Resolve's subtitle inspector. #DaVinciResolve #VideoEditing #Subtitles #WorkflowHacks",
+    "end": 435.0,
+    "hook": "Fix Subtitle Spelling Errors",
+    "start": 392.0,
+    "title": "How to Edit Auto-Generated Subtitle Typos in DaVinci Resolve #Shorts"
+   }
+  ]
  }
 }
