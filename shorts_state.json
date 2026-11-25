@@ -224,6 +224,42 @@
    }
   ]
  },
+ "1QTC1LqhiSU_4dLgSoXRLYs1NPnFlnXn4": {
+  "done": [
+   0
+  ],
+  "name": "22 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "DaVinci Resolve features powerful built-in AI tools to automatically transcribe any audio clip. Learn how to generate an exact written script of your timeline effortlessly. #DaVinciResolve #VideoEditing #EditingHacks #AICreator",
+    "end": 42.0,
+    "hook": "Instant DaVinci Audio Transcription",
+    "start": 3.0,
+    "title": "How to Transcribe Audio in Seconds #Shorts"
+   },
+   {
+    "description": "DaVinci Resolve allows you to edit your video cuts simply by highlighting spoken sentences. Select the words you want and drop them right onto your timeline. #DaVinciResolve #VideoEditingTutorial #EditingTricks #WorkflowHacks",
+    "end": 148.0,
+    "hook": "Edit Video Using Text Only",
+    "start": 93.0,
+    "title": "You Can Edit Videos Using Text #Shorts"
+   },
+   {
+    "description": "Enable speaker detection in DaVinci Resolve to automatically identify and label different voices in your footage. It makes managing interviews and multi-speaker podcasts incredibly easy. #DaVinciResolve #PodcastEditing #AITools #VideoEditor",
+    "end": 243.0,
+    "hook": "AI Speaker Detection in DaVinci",
+    "start": 190.0,
+    "title": "DaVinci AI Detects Different Speakers #Shorts"
+   },
+   {
+    "description": "Cut out awkward silences and pauses directly inside DaVinci Resolve's transcription window. This quick trick saves hours of manually trimming dead air on the timeline. #DaVinciResolve #VideoEditingTips #JumpCuts #CreatorHacks",
+    "end": 290.0,
+    "hook": "Remove Dead Air Instantly",
+    "start": 255.0,
+    "title": "Remove Video Pauses with One Click #Shorts"
+   }
+  ]
+ },
  "1UVSQg9DbELJ7UPugF6I3ERFxAZTrmwiJ": {
   "done": [
    0,
