@@ -442,6 +442,49 @@
    }
   ]
  },
+ "1hC8UDABC114TjpXoQ3ddWmneb7dDXiWL": {
+  "done": [
+   0
+  ],
+  "name": "32 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn the step-by-step process of installing custom LUTs inside DaVinci Resolve. Access your system folder and refresh to start color grading immediately. #DaVinciResolve #ColorGrading #VideoEditing #LUTs",
+    "end": 132.0,
+    "hook": "How to Import LUTs Fast",
+    "start": 83.0,
+    "title": "How to Import Custom LUTs in DaVinci Resolve Fast #Shorts"
+   },
+   {
+    "description": "Discover where to place your LUTs in your color node tree for the best results. Perform your color correction first before applying final look LUTs. #DaVinciResolve #ColorGrading #VideoEditing #PostProduction",
+    "end": 196.0,
+    "hook": "Where to Put LUTs in DaVinci",
+    "start": 146.0,
+    "title": "The Best Node Position for LUTs in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Simply dropping a LUT onto unedited footage won't create a cinematic look. Master color correction, exposure, and contrast adjustment before applying any LUT. #ColorGrading #Filmmaking #DaVinciResolve #VideoEditing",
+    "end": 308.0,
+    "hook": "Stop Slapping LUTs on Footage!",
+    "start": 254.0,
+    "title": "Why LUTs Alone Won't Fix Your Color Grading #Shorts"
+   },
+   {
+    "description": "If a LUT looks too intense or harsh on your clip, dial down its key output gain. Adjusting LUT intensity gives you subtle and precise control over your grade. #DaVinciResolve #ColorGrading #VideoEditing #FilmmakingTips",
+    "end": 343.0,
+    "hook": "Tame Harsh LUTs Easily",
+    "start": 296.0,
+    "title": "How to Adjust LUT Intensity in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Quickly copy node grades and LUT settings between clips to maintain consistency. Learn how proper node management speeds up your color grading workflow. #DaVinciResolve #VideoEditing #ColorGrading #Filmmaking",
+    "end": 465.0,
+    "hook": "Copy LUTs Across Clips Fast",
+    "start": 414.0,
+    "title": "How to Copy LUTs Between Clips in DaVinci Resolve #Shorts"
+   }
+  ]
+ },
  "1sGVQxKOHzq0B4lVPKv8bs-anoT9VOZXz": {
   "done": [
    0
