@@ -15,16 +15,33 @@ creds = Credentials(
 drive = build("drive", "v3", credentials=creds)
 yt = build("youtube", "v3", credentials=creds)
 
-# 1. Agli video
-res = drive.files().list(
-    q=f"'{E['COURSES_FOLDER_ID']}' in parents and trashed=false and mimeType contains 'video/'",
-    orderBy="name", pageSize=1, fields="files(id,name)",
-).execute()
-files = res.get("files", [])
-if not files:
-    print("Folder me koi video nahi bachi. Kaam khatam.")
+# 1. Agli video: pehla course (secrets wala, phir courses.json) jiski videos bachi hon
+COURSES = [{"folder": E["COURSES_FOLDER_ID"], "playlist": E["PLAYLIST_ID"], "course_name": E.get("COURSE_NAME", "")}]
+if os.path.exists("courses.json"):
+    COURSES += json.load(open("courses.json"))
+
+
+def num_key(x):
+    m = re.match(r"\s*(\d+)", x["name"])
+    return (int(m.group(1)) if m else 10 ** 9, x["name"])
+
+
+C, f = None, None
+for c in COURSES:
+    res = drive.files().list(
+        q=f"'{c['folder']}' in parents and trashed=false and mimeType contains 'video/'",
+        pageSize=1000, fields="files(id,name)",
+    ).execute()
+    fl = sorted(res.get("files", []), key=num_key)
+    if fl:
+        C, f = c, fl[0]
+        break
+if not f:
+    print("Kisi course folder me koi video nahi bachi. Kaam khatam.")
     sys.exit(0)
-f = files[0]
+E["COURSE_NAME"] = C.get("course_name", "")
+E["PLAYLIST_ID"] = C["playlist"]
+print("Course:", E["COURSE_NAME"])
 print("Uploading:", f["name"])
 raw_name = re.sub(r"\.[^.]+$", "", f["name"])
 mnum = re.match(r"\s*(\d+)", raw_name)
@@ -37,6 +54,27 @@ clean = re.sub(r"\s+", " ", clean).strip(" _-.")
 if not clean:
     clean = f"Part {part_no}" if part_no else "Lecture"
 
+
+# 2a. Download (AI se pehle, taake frame AI ko dikha sakein)
+path = "/tmp/video"
+with open(path, "wb") as fh:
+    dl = MediaIoBaseDownload(fh, drive.files().get_media(fileId=f["id"]), chunksize=50 * 1024 * 1024)
+    done = False
+    while not done:
+        _, done = dl.next_chunk()
+print("Download done")
+
+FRAME = None
+try:
+    import subprocess
+    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                         "-of", "csv=p=0", path]).decode().strip())
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(int(dur * 0.4)), "-i", path,
+                    "-frames:v", "1", "-vf", "scale=1280:-2", "/tmp/frame.jpg"], check=True)
+    FRAME = "/tmp/frame.jpg"
+    print("Frame nikal liya")
+except Exception as e:
+    print("Frame nahi nikla:", e)
 
 # 2. AI metadata
 def pick_models():
@@ -62,7 +100,15 @@ def ai_meta():
         "title (max 90 chars), description (150 to 250 words, end with 5 relevant hashtags), "
         "tags (array of max 10 short strings), thumb_text (2 to 3 word catchy topic for thumbnail, max 22 chars)."
     )
-    import time
+    import time, base64
+    KEYS = [k for k in (E.get("GEMINI_API_KEY"), E.get("GEMINI_API_KEY_2"), E.get("GEMINI_API_KEY_3")) if k]
+    parts = [{"text": prompt}]
+    if FRAME and os.path.exists(FRAME):
+        parts[0]["text"] += (" A screenshot from the middle of this lesson is attached: use what is visible "
+                             "(software, tools, the design being made) to name the specific topic of this lesson. "
+                             f"Title format: '<specific topic> | {E.get('COURSE_NAME', '')} Part {part_no}'.")
+        parts.append({"inline_data": {"mime_type": "image/jpeg",
+                                      "data": base64.b64encode(open(FRAME, "rb").read()).decode()}})
     last = None
     for attempt in range(5):
         try:
@@ -73,8 +119,8 @@ def ai_meta():
             try:
                 r = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                    params={"key": E["GEMINI_API_KEY"]},
-                    json={"contents": [{"parts": [{"text": prompt}]}],
+                    params={"key": KEYS[attempt % len(KEYS)]},
+                    json={"contents": [{"parts": parts}],
                           "generationConfig": {"responseMimeType": "application/json"}},
                     timeout=90,
                 )
@@ -109,15 +155,6 @@ thumb_text = scrub(thumb_text)
 desc = scrub(re.sub(r"[<>]", "", desc))[:4900]
 tags = [x for x in (scrub(re.sub(r"[<>]", "", t)) for t in tags) if x]
 
-# 3. Download
-path = "/tmp/video"
-with open(path, "wb") as fh:
-    dl = MediaIoBaseDownload(fh, drive.files().get_media(fileId=f["id"]), chunksize=50 * 1024 * 1024)
-    done = False
-    while not done:
-        _, done = dl.next_chunk()
-print("Download done")
-
 # 4. YouTube upload
 body = {
     "snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "27"},
@@ -136,19 +173,27 @@ vid = resp["id"]
 print("Uploaded:", vid, "| privacy:", resp.get("status", {}).get("privacyStatus"))
 
 # 5. Move to Uploaded (pehle, taake duplicate upload na ho)
-parents = drive.files().get(fileId=f["id"], fields="parents").execute().get("parents", [])
-drive.files().update(
-    fileId=f["id"], addParents=E["UPLOADED_FOLDER_ID"],
-    removeParents=",".join(parents), fields="id",
-).execute()
-print("Moved to Uploaded")
+if C.get("delete_after"):
+    drive.files().delete(fileId=f["id"]).execute()
+    print("Drive copy delete ki (original PC pe hai)")
+else:
+    parents = drive.files().get(fileId=f["id"], fields="parents").execute().get("parents", [])
+    drive.files().update(
+        fileId=f["id"], addParents=E["UPLOADED_FOLDER_ID"],
+        removeParents=",".join(parents), fields="id",
+    ).execute()
+    print("Moved to Uploaded")
 
 # 5b. Thumbnail
 try:
-    if os.path.exists("template.png"):
-        from thumbnail import make
-        topic = (thumb_text or clean)[:30]
-        make("template.png", "/tmp/thumb.jpg", part_no, topic)
+    if C.get("thumb") == "pro" or os.path.exists("template.png"):
+        topic = (thumb_text or clean)[:40]
+        if C.get("thumb") == "pro":
+            from thumb_pro import make_pro
+            make_pro(FRAME or "", "/tmp/thumb.jpg", part_no, topic, C)
+        else:
+            from thumbnail import make
+            make("template.png", "/tmp/thumb.jpg", part_no, topic[:30])
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload("/tmp/thumb.jpg", mimetype="image/jpeg")).execute()
         print("Thumbnail set")
     else:
