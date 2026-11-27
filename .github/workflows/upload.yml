@@ -4,6 +4,9 @@ on:
     - cron: "30 0 * * *"
     - cron: "30 11 * * *"
   workflow_dispatch:
+concurrency:
+  group: yt-upload
+  cancel-in-progress: false
 jobs:
   upload:
     runs-on: ubuntu-latest
