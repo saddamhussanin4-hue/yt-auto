@@ -442,6 +442,49 @@
    }
   ]
  },
+ "1sGVQxKOHzq0B4lVPKv8bs-anoT9VOZXz": {
+  "done": [
+   0
+  ],
+  "name": "23 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to use the De-Esser plugin in DaVinci Resolve Fairlight to eliminate harsh vocal sibilance. Boosting audio quality has never been easier with this quick workflow tweak. #DaVinciResolve #Fairlight #AudioEditing #VideoEditing",
+    "end": 135.0,
+    "hook": "Fix Harsh S Sounds Easily",
+    "start": 87.0,
+    "title": "How to Remove Harsh Sibilance in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Add depth and body to your voiceover track using the Soft Clipper tool in Fairlight. This simple dynamic effect immediately gives your audio a fuller studio sound. #DaVinciResolve #AudioProduction #VoiceoverTip #PostProduction",
+    "end": 241.0,
+    "hook": "Make Voiceovers Sound Fuller",
+    "start": 193.0,
+    "title": "Instant Voiceover Enhancement in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Tame boomy low-end frequencies to make your voice clarity pop in DaVinci Resolve. Adjusting your EQ band cuts out unwanted bass rumble effortlessly. #AudioEQ #DaVinciResolve #VoiceEditing #SoundDesign",
+    "end": 301.0,
+    "hook": "Clean Up Vocal Mud",
+    "start": 266.0,
+    "title": "Pro EQ Tips to Clean Up Vocal Audio #Shorts"
+   },
+   {
+    "description": "Narrow down bad resonance in your recordings using the EQ Q-factor sweep technique. Isolating and cutting bad frequencies instantly cleans up unpleasant vocal tones. #AudioTips #Fairlight #DaVinciResolve #SoundEditing",
+    "end": 347.0,
+    "hook": "Find & Fix Bad Frequencies",
+    "start": 302.0,
+    "title": "Use This EQ Sweep Trick to Fix Bad Audio #Shorts"
+   },
+   {
+    "description": "Balance audio levels across different video clips effortlessly using DaVinci Resolve's Level Matcher tool. Save time manually tweaking volume curves across your entire timeline. #DaVinciResolve #VideoEditingHack #AudioLeveling #ContentCreator",
+    "end": 565.0,
+    "hook": "Match Audio Levels Automatically",
+    "start": 518.0,
+    "title": "Match Audio Across All Clips Automatically #Shorts"
+   }
+  ]
+ },
  "1vxdInO80TFYf3FrhfNaKsIN80kaJrkVq": {
   "done": [
    0,
