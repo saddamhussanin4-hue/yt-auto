@@ -397,6 +397,49 @@
    }
   ]
  },
+ "1bPT1R-2iZRGVbJaGwkqrPWbaopnYRwJI": {
+  "done": [
+   0
+  ],
+  "name": "33 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to use Color Space Transform in DaVinci Resolve to convert LOG footage. Turn flat camera profiles into vibrant Rec.709 images effortlessly.",
+    "end": 120.0,
+    "hook": "Convert LOG to Rec.709",
+    "start": 77.0,
+    "title": "How to Transform LOG Footage in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Discover why filming in LOG mode gives you ultimate color grading flexibility. Learn how dynamic range preserves details in bright and dark shots.",
+    "end": 374.0,
+    "hook": "Why Film in LOG?",
+    "start": 330.0,
+    "title": "Why You Should Always Film in LOG #Shorts"
+   },
+   {
+    "description": "Demystify Hue vs Hue, Hue vs Saturation, and Hue vs Luminance curves in DaVinci Resolve. Learn how to target and modify specific colors with precision.",
+    "end": 790.0,
+    "hook": "Master Color Curves Easily",
+    "start": 748.0,
+    "title": "Understanding Hue Curves in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Use Power Windows and vignettes in DaVinci Resolve to draw focus directly to your subject. Control brightness and soft edges to make your shot pop.",
+    "end": 1155.0,
+    "hook": "Guide the Viewer's Eye",
+    "start": 1112.0,
+    "title": "How to Use Power Windows for Color Grading #Shorts"
+   },
+   {
+    "description": "Maintain consistent color temperature and white balance across all your clips. Learn how to spot tone mismatches and balance your scene like a pro.",
+    "end": 1335.0,
+    "hook": "Match Color Across Clips",
+    "start": 1290.0,
+    "title": "How to Match Colors Across Your Entire Sequence #Shorts"
+   }
+  ]
+ },
  "1fs5s02jyuwT_VcjcuoHZENgJl1WEbrSR": {
   "done": [
    0,
