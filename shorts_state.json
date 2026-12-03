@@ -134,6 +134,42 @@
    }
   ]
  },
+ "12Qmr0dR1tZK1HQCudtXMtzRzTsyixpUP": {
+  "done": [
+   0
+  ],
+  "name": "34 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "DaVinci Resolve comes with powerful built-in film look LUTs like Kodak 2383 for free. Learn where to find them and how to apply them to your projects. #DaVinciResolve #ColorGrading #VideoEditing #Filmmaking",
+    "end": 81.0,
+    "hook": "Secret Free Film LUTs",
+    "start": 39.0,
+    "title": "Secret Built-In Film LUTs in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "If film LUTs ruin your footage, it is because they require a Cineon Film Log color space. Here is how to map your CST to Cineon Film Log in DaVinci Resolve. #DaVinciResolve #ColorSpace #FilmLook #VideoEditing",
+    "end": 155.0,
+    "hook": "Fix Ugly Film LUTs",
+    "start": 107.0,
+    "title": "Why Your Film LUTs Look Terrible (And How to Fix It) #Shorts"
+   },
+   {
+    "description": "Transform standard Rec.709 video into cinematic film using DaVinci Resolve's CST effect. Convert your footage input to Cineon Film Log to unlock film LUT compatibility. #ColorGrading #DaVinciResolve #Cinematic #VideoEditing",
+    "end": 264.0,
+    "hook": "Film Look on Normal Video",
+    "start": 212.0,
+    "title": "How to Use Film LUTs on Standard Rec.709 Video #Shorts"
+   },
+   {
+    "description": "Film LUTs often blow out highlights on Rec.709 footage. Learn how to adjust exposure and HDR controls to balance the image perfectly. #DaVinciResolve #ColorGrading #Filmmaking #VideoEditing",
+    "end": 325.0,
+    "hook": "Fix Overexposed Film LUTs",
+    "start": 270.0,
+    "title": "Fix Overexposure After Applying Film LUTs #Shorts"
+   }
+  ]
+ },
  "1Hdxt2UuReoDhC9VxvtiuBMu7Pes_yCl1": {
   "done": [
    0,
