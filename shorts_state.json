@@ -345,6 +345,49 @@
    }
   ]
  },
+ "1Ujvw3FGarm1Csq8JTH1vXC0UDfdD6ABD": {
+  "done": [
+   0
+  ],
+  "name": "35 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to reuse color space transforms without manually setting up nodes on every clip. This essential DaVinci Resolve workflow trick will save you hours in post-production. #DaVinciResolve #ColorGrading #VideoEditing #PostProduction",
+    "end": 81.0,
+    "hook": "Stop Repeating Color Space Nodes",
+    "start": 42.0,
+    "title": "Stop Doing This Repeated Step in DaVinci #Shorts"
+   },
+   {
+    "description": "Discover how PowerGrades allow you to save CST node trees across completely different projects in DaVinci Resolve. Speed up your log conversion workflow instantly regardless of camera brand. #DaVinciResolve #ColorGrading #VideoEditor #PowerGrade",
+    "end": 117.0,
+    "hook": "Save Time With PowerGrades",
+    "start": 71.0,
+    "title": "The Secret DaVinci Feature You Need #Shorts"
+   },
+   {
+    "description": "Applying a saved PowerGrade lets you instantly normalize log footage to Rec.709 across any timeline. Understand why technical transforms work best as presets while creative grades should stay flexible. #ColorCorrection #DaVinciResolve #Colorist #VideoEditing",
+    "end": 183.0,
+    "hook": "Convert Log With One Click",
+    "start": 146.0,
+    "title": "Convert Log Footage With One Click #Shorts"
+   },
+   {
+    "description": "Build and label your entire node structure once, then store it directly inside your PowerGrade gallery for instant access. You will never have to re-label or rebuild common node trees again. #DaVinciResolve #Workflow #VideoEditingTips #ColorGrading",
+    "end": 216.0,
+    "hook": "Build Node Templates Faster",
+    "start": 183.0,
+    "title": "How to Create Reusable Node Trees #Shorts"
+   },
+   {
+    "description": "Here is the exact Color Space Transform setup needed to convert DJI D-Log footage properly in DaVinci Resolve. Set your input and intermediate color spaces correctly to get stunning drone footage. #DJI #DroneVideo #DaVinciResolve #ColorGrading",
+    "end": 294.0,
+    "hook": "Transform DJI D-Log Footage",
+    "start": 256.0,
+    "title": "Convert DJI D-Log to Rec.709 Fast #Shorts"
+   }
+  ]
+ },
  "1XFJvzps12HcqNKVw2q_0vxJNvX-cd2Lt": {
   "done": [
    0,
