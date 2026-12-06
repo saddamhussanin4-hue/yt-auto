@@ -1,29 +1,29 @@
-## Paisa Smart indexing report (2026-11-22)
+## Paisa Smart indexing report (2026-12-06)
 
-**Indexed: 0 / 264 (0%)**  |  Not indexed: 264  |  Not checked yet: 0
+**Indexed: 216 / 496 (44%)**  |  Not indexed: 280  |  Not checked yet: 0
 
-**Google Search, 2026-11-13 to 2026-11-19:** 0 clicks, 0 impressions
+**Google Search, 2026-11-27 to 2026-12-03:** 0 clicks, 4 impressions
 
 ### Why pages are not indexed
 
-- Discovered - currently not indexed: 198
-- URL is unknown to Google: 65
-- Redirect error: 1
+- Discovered - currently not indexed: 205
+- URL is unknown to Google: 75
 
 ### Request indexing for these first (newest 10)
 Search Console > URL inspection > paste URL > Request indexing (about 10 per day allowed).
 
-- https://paisasmartpk.blogspot.com/2026/11/building-online-income-streams-on-budget.html
-- https://paisasmartpk.blogspot.com/2026/11/earning-online-with-niche-affiliate.html
-- https://paisasmartpk.blogspot.com/2026/11/how-to-train-your-mind-for-smarter.html
-- https://paisasmartpk.blogspot.com/2026/11/the-cost-of-overthinking-your-career.html
-- https://paisasmartpk.blogspot.com/2026/11/is-professional-certification-worth-it.html
-- https://paisasmartpk.blogspot.com/2026/11/managing-cash-flow-for-your-small.html
-- https://paisasmartpk.blogspot.com/2026/11/why-consistency-beats-talent-in-pakistan.html
-- https://paisasmartpk.blogspot.com/2026/11/are-motivational-seminars-worth-your.html
-- https://paisasmartpk.blogspot.com/2026/11/smart-stock-tracking-for-beginners.html
-- https://paisasmartpk.blogspot.com/2026/11/cutting-fuel-costs-daily.html
+- https://paisasmartpk.blogspot.com/2026/12/basic-rules-before-taking-home-loan.html
+- https://paisasmartpk.blogspot.com/2026/12/smart-digital-marketing-guides.html
+- https://paisasmartpk.blogspot.com/2026/12/why-resale-rights-beat-starting-from.html
+- https://paisasmartpk.blogspot.com/2026/12/combining-multiple-debts-practical-guide.html
+- https://paisasmartpk.blogspot.com/2026/12/smart-online-investing.html
+- https://paisasmartpk.blogspot.com/2026/12/smart-property-ideas-beyond-local.html
+- https://paisasmartpk.blogspot.com/2026/12/turn-big-career-dreams-into-daily-habits.html
+- https://paisasmartpk.blogspot.com/2026/12/demystifying-forex-trading-costs-for.html
+- https://paisasmartpk.blogspot.com/2026/11/protect-your-bank-account-from-online.html
+- https://paisasmartpk.blogspot.com/2026/11/smart-guide-to-digital-banking.html
 
-### Warnings
+### Top search queries
 
-- Very low index rate. Google may be treating the volume as low value. Consider lowering posts per day.
+- credit card for travel: 0 clicks, 1 impressions
+- medical transcriptionist: 0 clicks, 1 impressions
