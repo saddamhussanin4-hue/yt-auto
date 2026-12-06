@@ -525,6 +525,42 @@
    }
   ]
  },
+ "1eAHnNZ_BQk_x_5ZkPs-3eGEXgSxtjBxC": {
+  "done": [
+   0
+  ],
+  "name": "36 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Manual rotoscoping takes hours, but DaVinci Resolve makes it effortless. Learn how the Magic Mask tracks moving subjects with a single click. #DaVinciResolve #VideoEditing #MagicMask #ColorGrading",
+    "end": 57.0,
+    "hook": "Mask Anything With One Click",
+    "start": 3.0,
+    "title": "Stop Manual Masking in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Choosing between Faster and Better mode completely changes your tracking precision in DaVinci Resolve. See how switching to Better captures even the finest details like hair strands. #DaVinciResolve #VideoEditingTips #PostProduction #VideoEditor",
+    "end": 184.0,
+    "hook": "Faster Vs Better Quality Setting",
+    "start": 139.0,
+    "title": "Which Magic Mask Mode Is Best? #Shorts"
+   },
+   {
+    "description": "When DaVinci Resolve's Magic Mask selects unintended areas, you can easily clean it up. Use negative stroke points to exclude unwanted parts of the frame quickly. #DaVinciResolve #ColorGrading #Tutorial #VideoEditing",
+    "end": 340.0,
+    "hook": "Refine Magic Mask With Subtractions",
+    "start": 300.0,
+    "title": "How to Fix Magic Mask Mistakes #Shorts"
+   },
+   {
+    "description": "Discover how Magic Mask saved an entire commercial shoot when the wrong truck color showed up. With simple tracking points and hue adjustments, you can swap colors seamlessly. #ColorGrading #DaVinciResolve #FilmmakingTips #VideoEditor",
+    "end": 641.0,
+    "hook": "Fix Wrong Car Colors Fast",
+    "start": 601.0,
+    "title": "Fixing Wrong Colors in DaVinci Resolve #Shorts"
+   }
+  ]
+ },
  "1fs5s02jyuwT_VcjcuoHZENgJl1WEbrSR": {
   "done": [
    0,
