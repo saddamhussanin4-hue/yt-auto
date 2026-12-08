@@ -525,6 +525,49 @@
    }
   ]
  },
+ "1cEsO1jQVRDXK-52oTwjTbfyATfwgvuBD": {
+  "done": [
+   0
+  ],
+  "name": "37 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to use the Halation tool in DaVinci Resolve to instantly add a soft, cinematic film look to your videos. Master easy opacity adjustments to keep the effect subtle and professional. #DaVinciResolve #VideoEditing #CinematicLook #FilmGlow",
+    "end": 48.0,
+    "hook": "Create Film Glow in DaVinci",
+    "start": 3.0,
+    "title": "How to Get a Dreamy Film Glow in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Take control of your Halation effect by fine-tuning Global Blend, Strength, and Gamma settings. Discover when this effect works best on bright light sources in your footage. #DaVinciResolve #ColorGrading #VideoEditing #Cinematic",
+    "end": 84.0,
+    "hook": "Master DaVinci Halation Settings",
+    "start": 36.0,
+    "title": "Essential Halation Settings in DaVinci Resolve Explained #Shorts"
+   },
+   {
+    "description": "Easily reset any effect slider back to default settings with a simple double-click trick in DaVinci Resolve. Learn how to clean up your node tree before applying effects like Halation. #DaVinciResolve #VideoEditingTips #ColorGrading #ProTips",
+    "end": 128.0,
+    "hook": "Quick Reset Trick in DaVinci",
+    "start": 84.0,
+    "title": "DaVinci Resolve Pro Tip: Quick Parameter Reset #Shorts"
+   },
+   {
+    "description": "See how the Halation effect reacts differently on clips with specular highlights versus flat lighting. Learn when to use Halation for maximum cinematic impact. #DaVinciResolve #Filmmaking #VideoEditing #ColorGrading",
+    "end": 146.0,
+    "hook": "Does Halation Work On Everything?",
+    "start": 96.0,
+    "title": "How Halation Affects Different Lighting in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Avoid ruining your video grade by dialing in the ideal 50% to 60% blend range for Halation. Enhance warm tones and skin glows while keeping your image natural. #DaVinciResolve #ColorGrading #Cinematic #VideoEditing",
+    "end": 186.0,
+    "hook": "Don't Overuse Halation Tool!",
+    "start": 131.0,
+    "title": "The Perfect Halation Strength for Cinematic Footage #Shorts"
+   }
+  ]
+ },
  "1eAHnNZ_BQk_x_5ZkPs-3eGEXgSxtjBxC": {
   "done": [
    0,
