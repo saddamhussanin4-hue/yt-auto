@@ -785,5 +785,48 @@
     "title": "How to Edit Auto-Generated Subtitle Typos in DaVinci Resolve #Shorts"
    }
   ]
+ },
+ "1wm7bQapcmjj7bzdZZqns4Eo5qUQeqE9R": {
+  "done": [
+   0
+  ],
+  "name": "38 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to easily eliminate distracting grain from your dark footage in DaVinci Resolve Studio. Just add a noise reduction node and adjust the luma threshold to clean up your shot. #DaVinciResolve #VideoEditing #ColorGrading #Filmmaking",
+    "end": 74.0,
+    "hook": "Fix grainy footage instantly",
+    "start": 33.0,
+    "title": "Remove Video Noise With One Click #Shorts"
+   },
+   {
+    "description": "Here is the exact step-by-step workflow for cleaning up noisy video clips in DaVinci Resolve. Drag the noise reduction effect onto a new node and tweak the threshold for instant clarity. #VideoEditingTips #DaVinciResolve #Colorist #VideoProduction",
+    "end": 85.0,
+    "hook": "Erase noisy shadows fast",
+    "start": 40.0,
+    "title": "The Secret Noise Reduction Tool #Shorts"
+   },
+   {
+    "description": "Adjusting the luma threshold allows you to banish ugly grain while maintaining image detail. See how easy it is to save underexposed shots using DaVinci Resolve Studio. #FilmmakingTips #DaVinciResolve #PostProduction #VideoEditor",
+    "end": 103.0,
+    "hook": "Master noise reduction controls",
+    "start": 58.0,
+    "title": "How to Clean Up Low Light Grain #Shorts"
+   },
+   {
+    "description": "Eliminating low-light noise is incredible, but pushing your settings too far can make your footage look plasticky and fake. Keep your intensity dialed in at the right level for natural results. #Filmmaking #VideoEditing #DaVinciResolveStudio #Cinematography",
+    "end": 125.0,
+    "hook": "Don't ruin your footage",
+    "start": 74.0,
+    "title": "Stop Over-Smoothing Your Video #Shorts"
+   },
+   {
+    "description": "Videographers often struggle with low-light grain, but the fix is simpler than you think. Learn why keeping your noise reduction subtle gives you the cleanest, most professional outcome. #DaVinciResolve #CinematographyTips #VideoEditing #ColorGrading",
+    "end": 127.0,
+    "hook": "The golden rule of denoise",
+    "start": 85.0,
+    "title": "Make Denoised Video Look Natural #Shorts"
+   }
+  ]
  }
 }
