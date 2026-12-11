@@ -1,4 +1,47 @@
 {
+ "10ozwyiT5SY7zESGfODDNMDLqD83twKCK": {
+  "done": [
+   0
+  ],
+  "name": "39 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Film grain can transform sterile digital video into a warm cinematic analogue aesthetic. Learn why top filmmakers deliberately add texture back into their footage. #FilmGrain #DaVinciResolve #VideoEditing #Cinematography",
+    "end": 41.0,
+    "hook": "Make Footage Look Cinematic",
+    "start": 3.0,
+    "title": "Why You Should Add Film Grain #Shorts"
+   },
+   {
+    "description": "Adding realistic film grain in DaVinci Resolve is simple using the built-in effects tools. See how subtle texture instantly elevates digital footage into a filmic look. #DaVinciResolve #ColorGrading #VideoEditing #PostProduction",
+    "end": 63.0,
+    "hook": "Add Grain In DaVinci",
+    "start": 28.0,
+    "title": "How to Add Film Grain in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Adjusting film grain size changes the mood of your video from vintage 8mm to refined 35mm. Here is how to control grain scale and opacity in DaVinci Resolve. #DaVinciResolve #FilmLook #Cinematography #VideoTips",
+    "end": 105.0,
+    "hook": "16mm vs 35mm Grain",
+    "start": 63.0,
+    "title": "Choosing the Right Film Grain Size #Shorts"
+   },
+   {
+    "description": "Understanding film gauge sizes helps you dial in the exact vintage or cinematic look you need. Compare 8mm, 16mm, and 35mm grain side by side. #DaVinciResolve #Filmmaking #VideoEditing #VintageLook",
+    "end": 123.0,
+    "hook": "Perfect Film Grain Size",
+    "start": 75.0,
+    "title": "8mm vs 16mm vs 35mm Grain #Shorts"
+   },
+   {
+    "description": "The secret to authentic film grain is keeping it clean, subtle, and low intensity. Learn the exact gauge size and opacity settings to achieve a polished image. #DaVinciResolve #ColorGrading #VideoEditor #FilmLook",
+    "end": 136.0,
+    "hook": "Pro Film Grain Secret",
+    "start": 105.0,
+    "title": "Best Film Grain Settings in DaVinci #Shorts"
+   }
+  ]
+ },
  "11g1lLvgkzjcQ5D-GIbQPwmia3rCJ6pYQ": {
   "done": [
    0,
