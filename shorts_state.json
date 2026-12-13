@@ -262,6 +262,42 @@
    }
   ]
  },
+ "1OFOb3N0TLv9ss_2-q6VZfOOygf9x_Q1R": {
+  "done": [
+   0
+  ],
+  "name": "40 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Fusion page in DaVinci Resolve is powerful for advanced graphics, green screens, and text animation. Learn when to jump into Fusion and why it is not as intimidating as it seems. #DaVinciResolve #FusionPage #VideoEditing #MotionGraphics",
+    "end": 35.0,
+    "hook": "What is Fusion used for?",
+    "start": 5.0,
+    "title": "What Do Video Editors Actually Use Fusion For? #Shorts"
+   },
+   {
+    "description": "Working with dual viewers on small screens can easily crowd your editing setup. Here is how to simplify to a single viewer and navigate your clip smoothly. #DaVinciResolve #VideoEditingTips #FusionTutorial #EditingHacks",
+    "end": 106.0,
+    "hook": "Fix your Fusion viewer fast",
+    "start": 53.0,
+    "title": "Clean Up Your DaVinci Fusion Workspace In Seconds #Shorts"
+   },
+   {
+    "description": "DaVinci Resolve handles Fusion differently than your main timeline or color grading workflow. Discover how Fusion attaches directly to individual clips rather than full sequences. #DaVinciResolve #FusionNodes #VideoEditing #PostProduction",
+    "end": 178.0,
+    "hook": "Fusion works per clip",
+    "start": 136.0,
+    "title": "The Biggest Fusion Mistake Beginners Make #Shorts"
+   },
+   {
+    "description": "Video motion is simply a rapid sequence of still photos captured every single second. Here is a clear visual explanation of frame rates and timeline markers. #FilmTips #VideoProduction #FrameRate #DaVinciResolve",
+    "end": 336.0,
+    "hook": "How video frames work",
+    "start": 290.0,
+    "title": "Understand Frame Rates in 30 Seconds #Shorts"
+   }
+  ]
+ },
  "1OQ29R8CxMVISXzQbO8q0xNY2_QN9L48Z": {
   "done": [
    0,
