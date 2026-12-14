@@ -217,6 +217,49 @@
    }
   ]
  },
+ "14fobDY7hX5cmfbi11QRyxE5QepUp9_E1": {
+  "done": [
+   0
+  ],
+  "name": "41 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn the essential shortcut to quickly search and insert any node in DaVinci Resolve Fusion. Save time navigating menus with this must-know workflow tip. #DaVinciResolve #VideoEditing #Fusion #EditingTips",
+    "end": 67.0,
+    "hook": "Search Any Fusion Tool Fast",
+    "start": 36.0,
+    "title": "How to Find Any Effect Fast in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Demystify the color-coded input arrows on the Tracker node in DaVinci Resolve Fusion. Know exactly where your background, foreground, and masks connect. #DaVinciResolve #MotionTracking #FusionTutorial #VideoEditing",
+    "end": 120.0,
+    "hook": "Tracker Node Inputs Explained",
+    "start": 85.0,
+    "title": "Understand Tracker Node Connections in Fusion #Shorts"
+   },
+   {
+    "description": "Choosing the right tracking point makes or breaks your track in DaVinci Resolve. Learn how contrast helps the tracker lock onto your subject cleanly. #MotionTracking #DaVinciResolve #VFX #EditingHacks",
+    "end": 188.0,
+    "hook": "Pick the Best Tracking Point",
+    "start": 152.0,
+    "title": "Secret to Better Motion Tracking in Fusion #Shorts"
+   },
+   {
+    "description": "Attach text seamlessly to any moving element using the Match Move operation in Fusion. Create professional tracking callouts in just a few clicks. #MotionGraphics #DaVinciResolve #VideoEditing #Fusion",
+    "end": 342.0,
+    "hook": "Stick Text to Moving Objects",
+    "start": 293.0,
+    "title": "How to Match Move Text in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Fix positioning and scaling issues on tracked elements by adding a Transform node in Fusion. Adjust size, angle, and placement without breaking your track. #DaVinciResolve #VFXTutorial #VideoEditing #MotionGraphics",
+    "end": 436.0,
+    "hook": "Reposition Any Tracked Graphic",
+    "start": 387.0,
+    "title": "Control Tracked Graphics Easily in Fusion #Shorts"
+   }
+  ]
+ },
  "1Hdxt2UuReoDhC9VxvtiuBMu7Pes_yCl1": {
   "done": [
    0,
