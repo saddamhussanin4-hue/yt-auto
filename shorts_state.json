@@ -736,6 +736,49 @@
    }
   ]
  },
+ "1fcMUXYirPlgjjeH_eEBtLPTIl_kaW_Ej": {
+  "done": [
+   0
+  ],
+  "name": "42 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to use the Fusion Tracker node in DaVinci Resolve to achieve smooth video stabilization. Adjust your timeline settings to vertical format for seamless video creation. #DaVinciResolve #VideoEditing #Fusion #Stabilization",
+    "end": 38.0,
+    "hook": "Stabilize Footage Using Fusion Tracker",
+    "start": 3.0,
+    "title": "How to Stabilize Video in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Discover how to recover when motion tracking fails mid-clip in DaVinci Resolve. Switching tracking points and tracking backwards ensures seamless motion continuity. #VideoEditing #DaVinciResolve #MotionTracking #Fusion",
+    "end": 85.0,
+    "hook": "Fix Failed Video Tracking Fast",
+    "start": 37.0,
+    "title": "Fix Broken Video Tracking in Seconds! #Shorts"
+   },
+   {
+    "description": "Master the Match Move background-only setting in DaVinci Resolve Fusion to lock your frame onto a single point. Keep any object centered perfectly throughout your entire video. #DaVinciResolve #VideoEditing #VFX #Fusion",
+    "end": 150.0,
+    "hook": "Create Lock On Stabilization Effect",
+    "start": 113.0,
+    "title": "How to Use Match Move Stabilization #Shorts"
+   },
+   {
+    "description": "Choose high-contrast elements that stay visible throughout the entire clip to avoid tracking errors. Tracking continuous objects like hats or heads ensures stable results every time. #DaVinciResolve #MotionTracking #EditingTips #VFX",
+    "end": 229.0,
+    "hook": "Pick the Best Tracking Point",
+    "start": 191.0,
+    "title": "Never Lose Your Motion Track Again! #Shorts"
+   },
+   {
+    "description": "Recreate the popular TikTok lock-on dance stabilization effect using DaVinci Resolve's Fusion tracker. Zoom in slightly to hide moving frame borders for a clean professional look. #DaVinciResolve #EditingTutorial #TikTokTrend #VFX",
+    "end": 272.0,
+    "hook": "Master Lockdown Stabilization Trend",
+    "start": 235.0,
+    "title": "Create the Viral Lockdown Lock-On Effect! #Shorts"
+   }
+  ]
+ },
  "1fs5s02jyuwT_VcjcuoHZENgJl1WEbrSR": {
   "done": [
    0,
