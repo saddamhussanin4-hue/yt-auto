@@ -307,6 +307,49 @@
    }
   ]
  },
+ "1IHRfnD6bZ_IWVcNqdKuFAQ2CdQr27QOv": {
+  "done": [
+   0
+  ],
+  "name": "43 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to properly outline flat surfaces using the Planar Tracker in DaVinci Resolve Fusion. Ensure your tracking area stays visible throughout your clip for seamless effects. #DaVinciResolve #VideoEditing #Fusion #PlanarTracker",
+    "end": 115.0,
+    "hook": "Track Planes in DaVinci Fusion",
+    "start": 66.0,
+    "title": "How to Select Planes for Tracking in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Master the planar tracking workflow in Fusion by setting your reference frame and tracking hybrid point areas. Attach elements smoothly to moving camera shots in seconds. #DaVinciResolve #VideoEditing #FX #VFX",
+    "end": 157.0,
+    "hook": "How to Use Planar Tracker",
+    "start": 115.0,
+    "title": "Step-by-Step Planar Tracking in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Use Corner Pin mode in the Planar Tracker to seamlessly stick text onto 3D surfaces like grass or walls. This technique aligns your graphic perfectly with the ground perspective. #DaVinciResolve #Fusion #TextEffects #MotionGraphics",
+    "end": 276.0,
+    "hook": "Attach Text to the Ground",
+    "start": 228.0,
+    "title": "Pin Text to Surfaces in DaVinci Resolve Fusion #Shorts"
+   },
+   {
+    "description": "Learn how to apply drop shadows to ground-tracked text in Fusion for realistic lighting. Adjust blur, strength, and shadow angles to match the natural sunlight in your scene. #DaVinciResolve #Fusion #VFX #VideoEditing",
+    "end": 335.0,
+    "hook": "Add Realistic Text Shadows",
+    "start": 283.0,
+    "title": "Make Tracked 3D Text Look Realistic in DaVinci #Shorts"
+   },
+   {
+    "description": "The Planar Tracker lets you stick text, photos, or emojis to any flat surface in 3D perspective. Transform flat 2D graphics into realistic environment elements. #DaVinciResolve #VideoEditing #PlanarTracker #VisualEffects",
+    "end": 376.0,
+    "hook": "3D Surface Tracking Tricks",
+    "start": 343.0,
+    "title": "Track Text & Images to Any Surface in DaVinci #Shorts"
+   }
+  ]
+ },
  "1OFOb3N0TLv9ss_2-q6VZfOOygf9x_Q1R": {
   "done": [
    0,
