@@ -352,6 +352,49 @@
    }
   ]
  },
+ "1LSv_F0LApFqHGjb5LpmaF19YF1FoU_nv": {
+  "done": [
+   0
+  ],
+  "name": "44 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to easily key out a green screen background using the Fusion tab in DaVinci Resolve. The Delta Keyer tool makes removing clean backgrounds quick and precise. #DaVinciResolve #VideoEditing #GreenScreen #VFX",
+    "end": 48.0,
+    "hook": "Remove Green Screen Fast",
+    "start": 14.0,
+    "title": "How to Remove Green Screen in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Discover how Delta Keyer isolates colors seamlessly to make your background transparent. It is the go-to tool in DaVinci Resolve Fusion for chroma keying. #ChromaKey #DaVinciResolve #Fusion #PostProduction",
+    "end": 70.0,
+    "hook": "Delta Keyer Secret",
+    "start": 28.0,
+    "title": "The Best Green Screen Keyer in DaVinci #Shorts"
+   },
+   {
+    "description": "Understand why green screens use such intense neon green colors in visual effects production. Picking a distinct color prevents your subject from accidentally becoming transparent. #Filmmaking #VideoProduction #GreenScreen #VFXTricks",
+    "end": 86.0,
+    "hook": "Why Green Screen Works",
+    "start": 48.0,
+    "title": "Why Are Green Screens Actually Green? #Shorts"
+   },
+   {
+    "description": "Place any video onto an empty laptop screen using simple compositing techniques. Adjusting scale and layering makes the footage look naturally embedded in the device. #DaVinciResolve #VideoEditing #ScreenReplacement #Tutorial",
+    "end": 113.0,
+    "hook": "Screen Replacement Trick",
+    "start": 70.0,
+    "title": "Create Realistic Screen Replacements Easily #Shorts"
+   },
+   {
+    "description": "Tweak yaw and pitch parameters to match 3D screen orientation when placing video on a tilted monitor. These subtle transform adjustments give your composite a professional, realistic look. #DaVinciResolve #VideoEditingTips #VisualEffects #MotionDesign",
+    "end": 142.0,
+    "hook": "Match Screen Perspective",
+    "start": 94.0,
+    "title": "Align Videos to Angled Screens Perfectly #Shorts"
+   }
+  ]
+ },
  "1OFOb3N0TLv9ss_2-q6VZfOOygf9x_Q1R": {
   "done": [
    0,
