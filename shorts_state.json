@@ -262,6 +262,49 @@
    }
   ]
  },
+ "1Gn51lw8Jp2MWnM3FcEKdSF_k7rSmEzKD": {
+  "done": [
+   0
+  ],
+  "name": "45 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to properly set up background and mask paint nodes in DaVinci Resolve Fusion for travel routes. This foundational setup allows you to draw and customize lines easily on any map graphic. #DaVinciResolve #VideoEditing #MotionGraphics #Tutorial",
+    "end": 102.0,
+    "hook": "Create map animations in DaVinci",
+    "start": 57.0,
+    "title": "Setup Fusion Nodes for Map Route Animations #Shorts"
+   },
+   {
+    "description": "Use the polyline stroke tool in Fusion to trace highways and curved travel paths. You can click and drag handles to curve around roads effortlessly. #DaVinciResolve #Fusion #MapAnimation #VideoEditing",
+    "end": 161.0,
+    "hook": "Draw smooth map lines easily",
+    "start": 112.0,
+    "title": "Draw Custom Map Routes in DaVinci Resolve #Shorts"
+   },
+   {
+    "description": "Adjust your brush controls and softness sliders to get a crisp, sharp route on your map. You can also re-position individual points anytime to keep city names visible. #DaVinciResolve #Tutorial #MotionDesign #EditTips",
+    "end": 213.0,
+    "hook": "Make sharp vector map lines",
+    "start": 166.0,
+    "title": "Fix Blurry Lines in Fusion Paint #Shorts"
+   },
+   {
+    "description": "Animate travel lines from start to finish using the Write On control in DaVinci Resolve. Simple keyframing makes your path trace smoothly across the map over time. #DaVinciResolve #Keyframing #TravelVlog #VideoEditing",
+    "end": 296.0,
+    "hook": "Animate your travel route path",
+    "start": 246.0,
+    "title": "Animate Travel Lines Using Write On #Shorts"
+   },
+   {
+    "description": "Make your animated travel routes pop off the screen with a clean drop shadow node. Adjusting blur and distance gives your 2D map graphic an instant high-end finish. #DaVinciResolve #FusionTips #MotionGraphics #VideoProduction",
+    "end": 345.0,
+    "hook": "Add 3D depth to routes",
+    "start": 297.0,
+    "title": "Add Drop Shadows to Map Animations #Shorts"
+   }
+  ]
+ },
  "1Hdxt2UuReoDhC9VxvtiuBMu7Pes_yCl1": {
   "done": [
    0,
