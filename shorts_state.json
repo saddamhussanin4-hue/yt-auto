@@ -833,6 +833,49 @@
    }
   ]
  },
+ "1cefuH-HQizbP0xetTZlrVBq5_ujTGs1s": {
+  "done": [
+   0
+  ],
+  "name": "46 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Learn how to draw a clean travel path using the polyline stroke tool in DaVinci Resolve Fusion. Follow natural highway curves easily to create realistic route graphics. #DaVinciResolve #VideoEditing #MotionGraphics #Tutorial",
+    "end": 166.0,
+    "hook": "Draw Custom Map Routes",
+    "start": 124.0,
+    "title": "How to Draw Animated Map Routes in Fusion #Shorts"
+   },
+   {
+    "description": "Adjust brush softness and size in Fusion to transform blurry strokes into clean vector lines. You can also re-position individual anchor points to ensure city labels stay visible. #DaVinciResolve #FusionTips #VideoEditing #MotionDesign",
+    "end": 213.0,
+    "hook": "Fix Blurry Line Graphics",
+    "start": 166.0,
+    "title": "Make Your Motion Graphic Lines Sharp #Shorts"
+   },
+   {
+    "description": "Animate any custom path across your map using the write on slider in Stroke Controls. Simply set two keyframes to reveal your travel line in seconds. #VideoEditing #DaVinciResolve #Animation #MotionGraphics",
+    "end": 296.0,
+    "hook": "Animate Map Lines Easily",
+    "start": 246.0,
+    "title": "Secret Write-On Map Animation Trick #Shorts"
+   },
+   {
+    "description": "Placing a drop shadow node after your background node creates realistic depth under graphic routes. Fine-tune blur and distance sliders for a polished professional finish. #DaVinciResolve #MotionGraphics #VideoEditing #ShortsTutorial",
+    "end": 344.0,
+    "hook": "Add 3D Map Shadows",
+    "start": 297.0,
+    "title": "Make Map Lines Pop with Shadows #Shorts"
+   },
+   {
+    "description": "Add dynamic zoom transitions to your map location markers using built-in animation presets. This quick trick brings documentary-style polish to your travel videos with zero hassle. #DaVinciResolve #VideoEditing #TravelVideo #MotionDesign",
+    "end": 458.0,
+    "hook": "Quick Pin Zoom Animation",
+    "start": 417.0,
+    "title": "Animate Map Markers Instantly in Fusion #Shorts"
+   }
+  ]
+ },
  "1eAHnNZ_BQk_x_5ZkPs-3eGEXgSxtjBxC": {
   "done": [
    0,
