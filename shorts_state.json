@@ -1183,5 +1183,48 @@
     "title": "Make Denoised Video Look Natural #Shorts"
    }
   ]
+ },
+ "1xLQFxJ6ouVhGmL6eFjrToHtAzmtv4RqN": {
+  "done": [
+   0
+  ],
+  "name": "47 @Ahm7Tech.ts",
+  "segments": [
+   {
+    "description": "Discover the key differences between H.264 and H.265 export formats to balance file size and playback performance. Choosing the right codec will save you gigabytes of storage without sacrificing quality. #VideoEditing #DaVinciResolve #ExportSettings #VideoProduction",
+    "end": 196.0,
+    "hook": "H.264 vs H.265 Explained",
+    "start": 150.0,
+    "title": "H.264 vs H.265: Which One Should You Pick? #Shorts"
+   },
+   {
+    "description": "Learn the secret bitrate setting needed to prevent random export glitching when using the H.265 codec. Restricting your bitrate to this specific value ensures clean footage and high visual quality. #DaVinciResolve #VideoEditingTips #ExportGlitch #TechTips",
+    "end": 314.0,
+    "hook": "Fix H.265 Video Glitches",
+    "start": 272.0,
+    "title": "Stop Getting Glitches In DaVinci Resolve Exports #Shorts"
+   },
+   {
+    "description": "Find out whether you should burn your subtitles directly into your video or export an SRT sidecar file. Knowing the right method will streamline your upload workflow across social platforms. #DaVinciResolve #Subtitles #VideoEditing #ContentCreator",
+    "end": 349.0,
+    "hook": "Export Subtitles Like a Pro",
+    "start": 318.0,
+    "title": "Burn In vs SRT: Exporting Subtitles Correctly #Shorts"
+   },
+   {
+    "description": "Learn why exporting client footage in Apple ProRes delivers the highest possible quality and buttery smooth playback. Master this industry-standard codec for pristine color grading and mastering deliveries. #AppleProRes #DaVinciResolve #ColorGrading #VideoEditing",
+    "end": 501.0,
+    "hook": "Need Maximum Video Quality?",
+    "start": 451.0,
+    "title": "Why Video Editors Still Use Apple ProRes #Shorts"
+   },
+   {
+    "description": "Eliminate annoying black bars by setting up your vertical resolution properly before exporting in DaVinci Resolve. Perfect your export workflow for TikTok, Reels, and YouTube Shorts in seconds. #DaVinciResolve #VerticalVideo #YouTubeShorts #VideoEditingTips",
+    "end": 609.0,
+    "hook": "Export Clean Vertical Videos",
+    "start": 565.0,
+    "title": "How to Export Vertical Video Without Black Bars #Shorts"
+   }
+  ]
  }
 }
