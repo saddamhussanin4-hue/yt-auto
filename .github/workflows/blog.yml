@@ -38,6 +38,7 @@ jobs:
           PINTEREST_TOKEN: ${{ secrets.PINTEREST_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT: "@paisasmartpk"
+          POSTS_PER_RUN: "1"
       - name: Save progress
         if: always()
         run: |
